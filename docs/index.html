@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dream Runner X — Monthly Dev Reports</title>
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/backdrop.css">
+  <link rel="stylesheet" href="assets/css/stars.css">
+  <link rel="stylesheet" href="assets/css/clouds.css">
+  <link rel="stylesheet" href="assets/css/aurora.css">
+  <link rel="stylesheet" href="assets/css/comet.css">
+  <link rel="stylesheet" href="assets/css/city.css">
+  <link rel="stylesheet" href="assets/css/back-link.css">
+  <link rel="stylesheet" href="assets/css/to-top.css">
+  <!--
+  ============================================================
+  HOME PAGE — Monthly commit reports hub
+  Reusable across months. To add a new month:
+    1. Copy one <a class="card"> block below.
+    2. Update: data-status, month title, date range, the 4 counts,
+       release tag, and href (point to reports/<YYYY-MM>.html).
+    3. status values: "published" | "progress" | "upcoming"
+  ============================================================
+-->
+  <style>
+    :root {
+      --bg: #0e1117;
+      --panel: #161b22;
+      --border: #2a313c;
+      --text: #e6edf3;
+      --muted: #9aa7b4;
+      --chip: #0d1117;
+      --accent: #a371f7;
+      --add: #3fb950;
+      --fix: #f0883e;
+      --mod: #58a6ff;
+      --rem: #8b949e;
+      --pub: #3fb950;
+      --prog: #58a6ff;
+      --soon: #8b949e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1a2233 0%, #241a33 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 34px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -50px;
+      width: 230px;
+      height: 230px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: .22;
+    }
+
+    .hero .kicker {
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #d2b8ff;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.1
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-top: 12px;
+      max-width: 560px;
+      font-size: .98rem
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 20px 4px 30px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%
+    }
+
+    .dot.add {
+      background: var(--add)
+    }
+
+    .dot.fix {
+      background: var(--fix)
+    }
+
+    .dot.mod {
+      background: var(--mod)
+    }
+
+    .dot.rem {
+      background: var(--rem)
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin: 30px 4px 14px;
+    }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 22px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .16s ease, border-color .16s, box-shadow .16s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #3d4551;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .35)
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--muted);
+    }
+
+    .card[data-status="published"]::before {
+      background: var(--pub)
+    }
+
+    .card[data-status="progress"]::before {
+      background: var(--prog)
+    }
+
+    .card[data-status="upcoming"]::before {
+      background: var(--soon)
+    }
+
+    .card .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.01em
+    }
+
+    .status {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card[data-status="published"] .status {
+      background: rgba(63, 185, 80, .14);
+      color: var(--pub)
+    }
+
+    .card[data-status="progress"] .status {
+      background: rgba(88, 166, 255, .14);
+      color: var(--prog)
+    }
+
+    .card[data-status="upcoming"] .status {
+      background: rgba(139, 148, 158, .14);
+      color: var(--soon)
+    }
+
+    .card .range {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 2px
+    }
+
+    .card .rel {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: .72rem;
+      font-weight: 600;
+      color: #d2b8ff;
+      background: rgba(163, 113, 247, .13);
+      border: 1px solid rgba(163, 113, 247, .3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* mini stat row inside card */
+    .mini {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px
+    }
+
+    .mini .m {
+      flex: 1;
+      text-align: center;
+      background: var(--chip);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .mini .m .n {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1
+    }
+
+    .mini .m .l {
+      font-size: .62rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      margin-top: 3px
+    }
+
+    .mini .m.add .n {
+      color: var(--add)
+    }
+
+    .mini .m.fix .n {
+      color: var(--fix)
+    }
+
+    .mini .m.mod .n {
+      color: var(--mod)
+    }
+
+    .mini .m.rem .n {
+      color: var(--rem)
+    }
+
+    .card .cta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card[data-status="upcoming"] {
+      opacity: .55
+    }
+
+    .card[data-status="upcoming"] .cta {
+      color: var(--muted)
+    }
+
+    .card .cta .arrow {
+      transition: transform .16s
+    }
+
+    .card:hover .cta .arrow {
+      transform: translateX(4px)
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media(max-width:560px) {
+      .hero h1 {
+        font-size: 1.7rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="sky" aria-hidden="true">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="clouds"></div>
+    <div class="stars"></div>
+  </div>
+
+  <div class="comets" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div class="kicker">Dream Runner X · Unity Client</div>
+      <h1>Monthly Development Reports</h1>
+      <p>Commit summaries by month — features shipped, bugs fixed, systems tuned. Select a month to view the full
+        breakdown.</p>
+    </header>
+
+    <div class="legend">
+      <span><i class="dot add"></i> add — new features</span>
+      <span><i class="dot fix"></i> fix — bugfixes</span>
+      <span><i class="dot mod"></i> mod — changes / tuning</span>
+      <span><i class="dot rem"></i> rem — removed</span>
+    </div>
+
+    <div class="section-title">Published</div>
+    <section class="grid">
+
+      <!-- ===== AUGUST 2026 (published) ===== -->
+      <a class="card" data-status="published" href="reports/2026-08.html">
+        <div class="top">
+          <h2>August 2026</h2>
+          <span class="status">Published</span>
+        </div>
+        <div class="range">2026-08-01 → 2026-08-28</div>
+        <span class="rel">v0.1.24 → v0.1.28</span>
+        <div class="mini">
+          <div class="m add">
+            <div class="n">2</div>
+            <div class="l">Add</div>
+          </div>
+          <div class="m fix">
+            <div class="n">26</div>
+            <div class="l">Fix</div>
+          </div>
+          <div class="m mod">
+            <div class="n">66</div>
+            <div class="l">Mod</div>
+          </div>
+          <div class="m rem">
+            <div class="n">1</div>
+            <div class="l">Rem</div>
+          </div>
+        </div>
+        <div class="cta">View report <span class="arrow">→</span></div>
+      </a>
+
+      <!-- ===== JULY 2026 (published) ===== -->
+      <a class="card" data-status="published" href="reports/2026-07.html">
+        <div class="top">
+          <h2>July 2026</h2>
+          <span class="status">Published</span>
+        </div>
+        <div class="range">2026-07-01 → 2026-07-31</div>
+        <span class="rel">v0.1.20 → v0.1.24</span>
+        <div class="mini">
+          <div class="m add">
+            <div class="n">2</div>
+            <div class="l">Add</div>
+          </div>
+          <div class="m fix">
+            <div class="n">38</div>
+            <div class="l">Fix</div>
+          </div>
+          <div class="m mod">
+            <div class="n">74</div>
+            <div class="l">Mod</div>
+          </div>
+          <div class="m rem">
+            <div class="n">5</div>
+            <div class="l">Rem</div>
+          </div>
+        </div>
+        <div class="cta">View report <span class="arrow">→</span></div>
+      </a>
+
+      <!-- ===== JUNE 2026 (published) ===== -->
+      <a class="card" data-status="published" href="reports/2026-06.html">
+        <div class="top">
+          <h2>June 2026</h2>
+          <span class="status">Published</span>
+        </div>
+        <div class="range">2026-06-02 → 2026-06-30</div>
+        <span class="rel">v0.1.14 → v0.1.19</span>
+        <div class="mini">
+          <div class="m add">
+            <div class="n">7</div>
+            <div class="l">Add</div>
+          </div>
+          <div class="m fix">
+            <div class="n">49</div>
+            <div class="l">Fix</div>
+          </div>
+          <div class="m mod">
+            <div class="n">~100</div>
+            <div class="l">Mod</div>
+          </div>
+          <div class="m rem">
+            <div class="n">1</div>
+            <div class="l">Rem</div>
+          </div>
+        </div>
+        <div class="cta">View report <span class="arrow">→</span></div>
+      </a>
+
+    </section>
+
+    <div class="section-title">Upcoming</div>
+    <section class="grid">
+
+      <!-- ===== SEPTEMBER 2026 (upcoming placeholder) ===== -->
+      <a class="card" data-status="upcoming">
+        <div class="top">
+          <h2>September 2026</h2>
+          <span class="status">Upcoming</span>
+        </div>
+        <div class="range">Not yet started</div>
+        <div class="mini">
+          <div class="m add">
+            <div class="n">—</div>
+            <div class="l">Add</div>
+          </div>
+          <div class="m fix">
+            <div class="n">—</div>
+            <div class="l">Fix</div>
+          </div>
+          <div class="m mod">
+            <div class="n">—</div>
+            <div class="l">Mod</div>
+          </div>
+          <div class="m rem">
+            <div class="n">—</div>
+            <div class="l">Rem</div>
+          </div>
+        </div>
+        <div class="cta">Coming soon</div>
+      </a>
+
+    </section>
+
+    <div class="skyline" aria-hidden="true"></div>
+
+    <footer>
+      Dream Runner X — Unity Client · Monthly Dev Reports · nattapat.s
+    </footer>
+
+  </div>
+
+  <button class="to-top" aria-label="Back to top">&uarr;</button>
+
+  <script src="assets/js/stars.js"></script>
+  <script src="assets/js/clouds.js"></script>
+  <script src="assets/js/aurora.js"></script>
+  <script src="assets/js/comet.js"></script>
+  <script src="assets/js/city.js"></script>
+  <script src="assets/js/to-top.js"></script>
+</body>
+
+</html>

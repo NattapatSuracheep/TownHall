@@ -1,0 +1,62 @@
+/* Comet streaks in the backdrop. Shared by index.html and reports/*.html. */
+
+/* Own fixed full-viewport layer, BETWEEN the background and the content:
+   z-index:0 — same tier as .sky (paints above it, comes after in DOM) —
+   and below .wrap's z-index:1, so hero/cards sit on top of it. */
+.comets {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+
+/* Faded out near the bottom of the page — comets are fixed to the
+   viewport, so without this they'd keep flying across the skyline/footer
+   once scrolled down. JS toggles this (see comet.js). */
+.comets.near-bottom {
+  opacity: 0;
+}
+
+.comet {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #bfe0ff;
+  box-shadow: 0 0 5px 1px rgba(88, 166, 255, .22), 0 0 2px 1px rgba(255, 255, 255, .22);
+  opacity: 0;
+  animation: cometFly var(--dur, 2.2s) linear forwards;
+}
+
+.comet::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 220px;
+  height: 2.5px;
+  background: linear-gradient(to left, rgba(140, 195, 255, .25), transparent);
+  transform: translateY(-50%);
+}
+
+@keyframes cometFly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--rot, 145deg));
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, -900px), var(--dy, 500px)) rotate(var(--rot, 145deg));
+  }
+}

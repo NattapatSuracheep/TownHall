@@ -1,0 +1,20 @@
+/* Drifting clouds. Shared by index.html and reports/*.html.
+   Clouds are spawned/positioned/removed entirely by JS (see clouds.js) —
+   each gets its own top/left/size/--dist/--dur inline, so no two clump together. */
+.cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(32px);
+  background: radial-gradient(ellipse at center, rgba(163, 113, 247, .3), transparent 70%);
+  animation: cloudDriftRTL var(--dur, 120s) linear forwards;
+}
+
+@keyframes cloudDriftRTL {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-1 * var(--dist, 140vw)));
+  }
+}

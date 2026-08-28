@@ -1,0 +1,10 @@
+/* Base night-sky backdrop layer (radial gradient container that aurora,
+   clouds, and stars render into). Shared by index.html and reports/*.html. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% -10%, #1b2338 0%, #0e1117 55%, #090b10 100%);
+}

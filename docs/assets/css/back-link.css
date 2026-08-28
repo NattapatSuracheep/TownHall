@@ -1,0 +1,16 @@
+/* Report pages only — link back to the home/index card grid. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  transition: color .15s;
+}
+
+.back-link:hover {
+  color: var(--text);
+}

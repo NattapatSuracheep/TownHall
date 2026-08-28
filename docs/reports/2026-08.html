@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Summary — August 2026 · nattapat.s</title>
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/backdrop.css">
+<link rel="stylesheet" href="../assets/css/stars.css">
+<link rel="stylesheet" href="../assets/css/clouds.css">
+<link rel="stylesheet" href="../assets/css/aurora.css">
+<link rel="stylesheet" href="../assets/css/comet.css">
+<link rel="stylesheet" href="../assets/css/city.css">
+<link rel="stylesheet" href="../assets/css/back-link.css">
+<link rel="stylesheet" href="../assets/css/to-top.css">
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
+    --text:#e6edf3; --muted:#9aa7b4; --chip:#0d1117;
+    --add:#3fb950; --add-bg:rgba(63,185,80,.12);
+    --fix:#f0883e; --fix-bg:rgba(240,136,62,.12);
+    --mod:#58a6ff; --mod-bg:rgba(88,166,255,.12);
+    --rem:#8b949e; --rem-bg:rgba(139,148,158,.12);
+    --accent:#a371f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5;
+    padding:24px 16px; -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  .hero{
+    background:linear-gradient(135deg,#1a2233 0%,#241a33 100%);
+    border:1px solid var(--border); border-radius:18px;
+    padding:32px 30px; margin-bottom:24px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; top:-40px; right:-40px; width:180px; height:180px;
+    background:radial-gradient(circle,var(--accent) 0%,transparent 70%); opacity:.22;
+  }
+  .hero h1{font-size:1.9rem; font-weight:700; letter-spacing:-.02em}
+  .hero .sub{color:var(--muted); margin-top:6px; font-size:.95rem}
+  .badge{
+    display:inline-block; margin-top:14px; padding:5px 12px; border-radius:999px;
+    background:rgba(163,113,247,.15); color:#d2b8ff; border:1px solid rgba(163,113,247,.35);
+    font-size:.8rem; font-weight:600;
+  }
+
+  /* Stat row */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:28px}
+  .stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:18px 16px; text-align:center; transition:transform .15s ease,border-color .15s;
+  }
+  .stat:hover{transform:translateY(-3px)}
+  .stat .n{font-size:2rem; font-weight:800; line-height:1}
+  .stat .l{font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:6px}
+  .stat.add{border-top:3px solid var(--add)} .stat.add .n{color:var(--add)}
+  .stat.fix{border-top:3px solid var(--fix)} .stat.fix .n{color:var(--fix)}
+  .stat.mod{border-top:3px solid var(--mod)} .stat.mod .n{color:var(--mod)}
+  .stat.rem{border-top:3px solid var(--rem)} .stat.rem .n{color:var(--rem)}
+
+  /* Tag section */
+  .tag-sec{margin-bottom:30px}
+  .tag-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    padding-bottom:10px; border-bottom:1px solid var(--border);
+  }
+  .tag-pill{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.85rem; font-weight:700; padding:4px 12px; border-radius:8px;
+  }
+  .tag-pill.add{background:var(--add-bg); color:var(--add)}
+  .tag-pill.fix{background:var(--fix-bg); color:var(--fix)}
+  .tag-pill.mod{background:var(--mod-bg); color:var(--mod)}
+  .tag-pill.rem{background:var(--rem-bg); color:var(--rem)}
+  .tag-head .desc{color:var(--text); font-weight:600; font-size:1rem}
+  .tag-head .cnt{color:var(--muted); font-size:.85rem; margin-left:auto}
+
+  /* Category cards grid */
+  .cats{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px}
+  .cat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:16px 18px; transition:border-color .15s;
+  }
+  .cat:hover{border-color:#3d4551}
+  .cat h3{
+    font-size:.82rem; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); margin-bottom:12px; font-weight:700;
+  }
+  .commit{display:flex; gap:10px; align-items:baseline; padding:4px 0}
+  .commit + .commit{border-top:1px dashed rgba(255,255,255,.05)}
+  .hash{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.74rem; color:#7ee787; background:var(--chip);
+    border:1px solid var(--border); padding:2px 7px; border-radius:6px;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .add .hash{color:#7ee787}
+  .msg{font-size:.9rem; color:#c9d4de}
+
+  .note{color:var(--muted); font-size:.85rem; font-style:italic}
+
+  footer{
+    text-align:center; color:var(--muted); font-size:.8rem;
+    margin-top:10px; padding-top:18px; border-top:1px solid var(--border);
+  }
+
+  @media(max-width:560px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="clouds"></div>
+  <div class="stars"></div>
+</div>
+
+<div class="comets" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; All reports</a>
+
+  <header class="hero">
+    <h1>Commit Summary — August 2026</h1>
+    <div class="sub">Dream Runner X · Unity Client &nbsp;·&nbsp; nattapat.s &nbsp;·&nbsp; 2026-08-01 → 2026-08-28</div>
+    <span class="badge">Releases v0.1.24 → v0.1.28</span>
+  </header>
+
+  <section class="stats">
+    <div class="stat add"><div class="n">2</div><div class="l">Added</div></div>
+    <div class="stat fix"><div class="n">26</div><div class="l">Fixed</div></div>
+    <div class="stat mod"><div class="n">66</div><div class="l">Modified</div></div>
+    <div class="stat rem"><div class="n">1</div><div class="l">Removed</div></div>
+  </section>
+
+  <!-- ADD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill add">[add]</span>
+      <span class="desc">New features</span>
+      <span class="cnt">2 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Exception handling</h3>
+        <div class="commit add"><span class="hash">39fa6a4ea</span><span class="msg">scene controller exception</span></div>
+        <div class="commit add"><span class="hash">03e0c7b02</span><span class="msg">exception handler</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIX -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill fix">[fix]</span>
+      <span class="desc">Bugfixes</span>
+      <span class="cnt">26 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Performance</h3>
+        <div class="commit"><span class="hash">ec90353fb</span><span class="msg">perf: cull off-screen Animator evaluation in park stage</span></div>
+        <div class="commit"><span class="hash">8bede811b</span><span class="msg">perf: idle ClickVfx camera, panel SetActive leak, Z-scale TMP corruption, shader warmup wiring, dev-build toggles</span></div>
+      </div>
+      <div class="cat">
+        <h3>Camera</h3>
+        <div class="commit"><span class="hash">d54b55461</span><span class="msg">camera decollider annomaly in somecase</span></div>
+        <div class="commit"><span class="hash">7b7362780</span><span class="msg">cam clip into castle in park</span></div>
+        <div class="commit"><span class="hash">f2e873492</span><span class="msg">camera clip into castle in park</span></div>
+      </div>
+      <div class="cat">
+        <h3>Character & movement</h3>
+        <div class="commit"><span class="hash">0a1b6dd4e</span><span class="msg">stop character graphic glitch on StopActivityAnimation()</span></div>
+        <div class="commit"><span class="hash">528106557</span><span class="msg">handle animator null</span></div>
+        <div class="commit"><span class="hash">c60252834</span><span class="msg">TryGroundSnap: gate on walkable slope angle, fix ray-origin offset</span></div>
+      </div>
+      <div class="cat">
+        <h3>Stage / material / art</h3>
+        <div class="commit"><span class="hash">b63b4b13f</span><span class="msg">point axe01's decal at existing shadow material, was a broken guid</span></div>
+        <div class="commit"><span class="hash">4260684a8</span><span class="msg">map0005 windmill texture anomaly</span></div>
+        <div class="commit"><span class="hash">664f40e74</span><span class="msg">park01 ballons billboard flip</span></div>
+      </div>
+      <div class="cat">
+        <h3>Avatar / costume</h3>
+        <div class="commit"><span class="hash">8af7e790f</span><span class="msg">cfw0011 change try to swap part none</span></div>
+      </div>
+      <div class="cat">
+        <h3>Lobby / networking</h3>
+        <div class="commit"><span class="hash">4f1e05ab3</span><span class="msg">when leave lobby didn't change state</span></div>
+        <div class="commit"><span class="hash">97d950af6</span><span class="msg">when get kick it not disconnect client</span></div>
+        <div class="commit"><span class="hash">1ed6a1d1d</span><span class="msg">player input disable when load into lobby</span></div>
+        <div class="commit"><span class="hash">aca68d843</span><span class="msg">enable player input when enter idle state in lobby</span></div>
+      </div>
+      <div class="cat">
+        <h3>Notify / UI</h3>
+        <div class="commit"><span class="hash">5a9d1b6bc</span><span class="msg">deactivate MoreMenu/ChannelPanel popups after hide, not just alpha=0</span></div>
+        <div class="commit"><span class="hash">1cd9e7a3c</span><span class="msg">multiple notify popup</span></div>
+      </div>
+      <div class="cat">
+        <h3>Exception handling</h3>
+        <div class="commit"><span class="hash">0b74a09d2</span><span class="msg">close exception-handling gaps found by post-refactor review</span></div>
+      </div>
+      <div class="cat">
+        <h3>Addressable</h3>
+        <div class="commit"><span class="hash">e58ba1ddb</span><span class="msg">handle addressable dict release null</span></div>
+      </div>
+      <div class="cat">
+        <h3>Editor / debug tooling</h3>
+        <div class="commit"><span class="hash">3e8176fb4</span><span class="msg">#if region</span></div>
+        <div class="commit"><span class="hash">35fbb3028</span><span class="msg">#if UNITY_EDITOR || DEVELOPMENT_BUILD region in character state debugger gui</span></div>
+        <div class="commit"><span class="hash">021143b43</span><span class="msg">call editor function in runtime</span></div>
+      </div>
+      <div class="cat">
+        <h3>Misc / hygiene</h3>
+        <div class="commit"><span class="hash">c35e7d0db</span><span class="msg">slider setting not call Save()</span></div>
+        <div class="commit"><span class="hash">4c5cb2360</span><span class="msg">error after merged</span></div>
+        <div class="commit"><span class="hash">631309a94</span><span class="msg">error message</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill mod">[mod]</span>
+      <span class="desc">Changes & tuning</span>
+      <span class="cnt">64 commits + 2 refactor</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Exception handling overhaul</h3>
+        <div class="commit"><span class="hash">f8c742e74</span><span class="msg">retry+handle LiveServiceLibService exceptions across full caller sweep</span></div>
+        <div class="commit"><span class="hash">7fa4e87e9</span><span class="msg">guard empty accountId in LiveServiceLibService, consolidate .Forget() error handling</span></div>
+        <div class="commit"><span class="hash">d492cadb2</span><span class="msg">add GuildException classifier, wire it across every Guild panel</span></div>
+        <div class="commit"><span class="hash">5e8b625aa</span><span class="msg">make ParkSceneException/GameLobbySceneException self-navigate on Unhandled, add exception-handler unit tests</span></div>
+        <div class="commit"><span class="hash">db4e2d0b0</span><span class="msg">harden exception handling across scenes and network layer</span></div>
+        <div class="commit"><span class="hash">40dcd7493</span><span class="msg">handle running gameplay initialize exception</span></div>
+        <div class="commit"><span class="hash">35e43716d</span><span class="msg">handle player get kick while load into lobby</span></div>
+        <div class="commit"><span class="hash">99eff77c9</span><span class="msg">handle more exception</span></div>
+        <div class="commit"><span class="hash">447ae8a7a</span><span class="msg">reduce duplicate code when handle exception</span></div>
+        <div class="commit"><span class="hash">7317a8770</span><span class="msg">handle account delete exception</span></div>
+        <div class="commit"><span class="hash">6f287575f</span><span class="msg">add unhandle exception in running program scene</span></div>
+        <div class="commit"><span class="hash">0a70d4ac2</span><span class="msg">handle get config fail</span></div>
+        <div class="commit"><span class="hash">4e40a587a</span><span class="msg">[refactor] replace exception handler mutable-state design with ExceptionOutcome</span></div>
+        <div class="commit"><span class="hash">a885bde2f</span><span class="msg">update base exception handler</span></div>
+        <div class="commit"><span class="hash">4ff6d8d9f</span><span class="msg">[refactor] extract join/spectate flow into Lobby handlers, rework exception contract</span></div>
+        <div class="commit"><span class="hash">0a42478be</span><span class="msg">reduce duplicate code</span></div>
+        <div class="commit"><span class="hash">76506e039</span><span class="msg">handle running gameplay exception</span></div>
+        <div class="commit"><span class="hash">c2c1ab5a5</span><span class="msg">handle game lobby scene</span></div>
+        <div class="commit"><span class="hash">7506635c4</span><span class="msg">handle park load assets exception</span></div>
+        <div class="commit"><span class="hash">5a6621c2e</span><span class="msg">handle park connect hub exception</span></div>
+        <div class="commit"><span class="hash">07018296d</span><span class="msg">handle park connect hub / launch tutorial exception</span></div>
+        <div class="commit"><span class="hash">fef2547ce</span><span class="msg">handle park trigger game start</span></div>
+        <div class="commit"><span class="hash">22416b24c</span><span class="msg">revert EnsureNetworkClientsCreatedAsync() exception</span></div>
+        <div class="commit"><span class="hash">87f6fbbb4</span><span class="msg">handle tutorial exception</span></div>
+        <div class="commit"><span class="hash">640f7b416</span><span class="msg">handle more title exception</span></div>
+        <div class="commit"><span class="hash">b5d07d61a</span><span class="msg">handle create character exception</span></div>
+        <div class="commit"><span class="hash">502fd69a0</span><span class="msg">handle title exception</span></div>
+        <div class="commit"><span class="hash">76a9f434b</span><span class="msg">update exception</span></div>
+        <div class="commit"><span class="hash">eef352489</span><span class="msg">change exception to drx exception</span></div>
+        <div class="commit"><span class="hash">a0c535ad7</span><span class="msg">refactor some RpcException to DrxException</span></div>
+        <div class="commit"><span class="hash">0f2041cf8</span><span class="msg">handle setprogress when match is null</span></div>
+        <div class="commit"><span class="hash">064ba8cc6</span><span class="msg">handle gamemanager / title exception</span></div>
+        <div class="commit"><span class="hash">a9c0cd803</span><span class="msg">handle running program expcetion</span></div>
+        <div class="commit"><span class="hash">fc4e247cc</span><span class="msg">handle runner info name controller exception</span></div>
+        <div class="commit"><span class="hash">9197eaf96</span><span class="msg">handle game lobby exception</span></div>
+        <div class="commit"><span class="hash">4fa4e290b</span><span class="msg">handle chat exception</span></div>
+        <div class="commit"><span class="hash">ab119eb0b</span><span class="msg">handle channel presenter exception</span></div>
+        <div class="commit"><span class="hash">5b25e2694</span><span class="msg">handle update character async exception</span></div>
+      </div>
+      <div class="cat">
+        <h3>Notify / popup UI</h3>
+        <div class="commit"><span class="hash">fecfad1c3</span><span class="msg">update notify manager parameter</span></div>
+        <div class="commit"><span class="hash">37c516005</span><span class="msg">serialize notify popup guard, always release block-ui/small-loading</span></div>
+        <div class="commit"><span class="hash">50615f100</span><span class="msg">disable block ui when notify popup show</span></div>
+        <div class="commit"><span class="hash">411f176fa</span><span class="msg">disable notify popup</span></div>
+      </div>
+      <div class="cat">
+        <h3>Input / spectator</h3>
+        <div class="commit"><span class="hash">30615e3be</span><span class="msg">previous fix enable input controller</span></div>
+        <div class="commit"><span class="hash">8dffea418</span><span class="msg">handle player input when switch to spectator</span></div>
+        <div class="commit"><span class="hash">fbc86e3a8</span><span class="msg">reset hide object when change target in spectator</span></div>
+      </div>
+      <div class="cat">
+        <h3>Dev-build / diagnostics</h3>
+        <div class="commit"><span class="hash">d1ed526f3</span><span class="msg">disable Crashlytics.ReportUncaughtExceptionsAsFatal</span></div>
+        <div class="commit"><span class="hash">4771ec7f8</span><span class="msg">update debug log command</span></div>
+        <div class="commit"><span class="hash">6ec8d597f</span><span class="msg">strip this 2 script out when build without dev build</span></div>
+      </div>
+      <div class="cat">
+        <h3>Character state debugger</h3>
+        <div class="commit"><span class="hash">153dedaf2</span><span class="msg">add server-update recording + export to character state debugger</span></div>
+        <div class="commit"><span class="hash">5034f1352</span><span class="msg">disaply state debugger in game</span></div>
+      </div>
+      <div class="cat">
+        <h3>Skill</h3>
+        <div class="commit"><span class="hash">177f86768</span><span class="msg">skill caster controller check skill to cast via state change callback</span></div>
+        <div class="commit"><span class="hash">2c5c8aefb</span><span class="msg">add jump skill</span></div>
+      </div>
+      <div class="cat">
+        <h3>Misc / hygiene</h3>
+        <div class="commit"><span class="hash">a258be8c0</span><span class="msg">update park panel</span></div>
+        <div class="commit"><span class="hash">994342ab4</span><span class="msg">update project setting</span></div>
+        <div class="commit"><span class="hash">3e1d07c4d</span><span class="msg">update manager prefab</span></div>
+        <div class="commit"><span class="hash">c8d03a92f</span><span class="msg">update assets</span></div>
+        <div class="commit"><span class="hash">48c2cb4f2</span><span class="msg">update firebase manager</span></div>
+      </div>
+      <div class="cat">
+        <h3>Routine bumps <span class="note">(not itemized)</span></h3>
+        <div class="commit"><span class="hash">submod</span><span class="msg">submodule ×7</span></div>
+        <div class="commit"><span class="hash">tooling</span><span class="msg">unity mcp version ×2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REM -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill rem">[rem]</span>
+      <span class="desc">Removed</span>
+      <span class="cnt">1 commit</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Cleanup</h3>
+        <div class="commit"><span class="hash">f384bfe00</span><span class="msg">test exception</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="skyline" aria-hidden="true"></div>
+
+  <footer>
+    Dream Runner X — Unity Client · Generated commit report · August 2026 · nattapat.s
+  </footer>
+
+</div>
+
+<button class="to-top" aria-label="Back to top">&uarr;</button>
+
+<script src="../assets/js/stars.js"></script>
+<script src="../assets/js/clouds.js"></script>
+<script src="../assets/js/aurora.js"></script>
+<script src="../assets/js/comet.js"></script>
+<script src="../assets/js/city.js"></script>
+<script src="../assets/js/to-top.js"></script>
+</body>
+</html>

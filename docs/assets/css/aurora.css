@@ -1,0 +1,74 @@
+/* Aurora band in the hero backdrop. Shared by index.html and reports/*.html. */
+
+/* Fixed, soft-blurred band layered BETWEEN the background and the content:
+   z-index:0 (same as .sky, but after it in DOM so it paints above the sky)
+   and below .wrap's z-index:1, so hero/cards sit on top of it. No
+   overflow:hidden on this element — that combo with filter:blur clipped
+   almost all the blur's own bleed, which reads as a hard rectangle. */
+.aurora {
+  position: fixed;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 24vh;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(60px);
+  background: linear-gradient(120deg,
+      transparent 0%,
+      rgba(63, 185, 80, .45) 25%,
+      rgba(126, 231, 135, .55) 50%,
+      rgba(63, 185, 80, .4) 75%,
+      transparent 95%);
+  transform-origin: left center;
+  animation: auroraExpand 9s ease-in-out infinite;
+}
+
+@keyframes auroraExpand {
+  0% {
+    transform: scaleX(0) translateX(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .4;
+  }
+
+  22% {
+    transform: scaleX(1) translateX(-12%);
+  }
+
+  34% {
+    transform: scaleX(1) translateX(12%);
+    opacity: var(--peak, .55);
+  }
+
+  46% {
+    transform: scaleX(1) translateX(-12%);
+  }
+
+  58% {
+    transform: scaleX(1) translateX(12%);
+  }
+
+  70% {
+    transform: scaleX(1) translateX(-12%);
+    opacity: .4;
+  }
+
+  85% {
+    opacity: .4;
+  }
+
+  100% {
+    transform: scaleX(0) translateX(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none !important;
+    opacity: .3 !important;
+  }
+}
