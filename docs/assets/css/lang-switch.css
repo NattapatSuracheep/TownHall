@@ -1,0 +1,42 @@
+/* EN/TH language switch inside the Summary tab. Report pages only. */
+.lang-switch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.lang-btn {
+  appearance: none;
+  background: var(--chip);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .04em;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+
+.lang-btn:hover {
+  color: var(--text);
+  border-color: #3d4551;
+}
+
+.lang-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(163, 113, 247, .12);
+}
+
+/* Both language variants of the note share the .summary-note box styling;
+   only one is shown at a time (see lang-switch.js). */
+.summary-note[data-lang-content] {
+  display: none;
+}
+
+.summary-note[data-lang-content].active {
+  display: block;
+}

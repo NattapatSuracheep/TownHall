@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/css/back-link.css">
 <link rel="stylesheet" href="../assets/css/to-top.css">
 <link rel="stylesheet" href="../assets/css/tabs.css">
+<link rel="stylesheet" href="../assets/css/lang-switch.css">
 <style>
   :root{
     --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
@@ -148,7 +149,12 @@
   </div>
 
   <div class="tab-panel" data-panel="summary">
-    <div class="summary-note">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="th" type="button">TH</button>
+    </div>
+
+    <div class="summary-note active" data-lang-content="en">
       <span class="label">Note</span>
       <ul>
         <li>Dominant theme: a large exception-handling overhaul.</li>
@@ -177,6 +183,38 @@
           </ul>
         </li>
         <li>Releases v0.1.24 → v0.1.28.</li>
+      </ul>
+    </div>
+
+    <div class="summary-note" data-lang-content="th">
+      <span class="label">Note</span>
+      <ul>
+        <li>ธีมหลักของเดือนนี้: การปรับปรุงระบบจัดการ exception ครั้งใหญ่</li>
+        <li>38 จาก 66 commit ที่แท็ก <code>[mod]</code> (รวมทั้ง 2 commit ที่แท็ก <code>[refactor]</code>) เป็นการเสริมความแข็งแกร่งของการจัดการ exception ทั้งใน scene, network layer และ popup UI</li>
+        <li><code>[add]</code> — 2 commits:
+          <ul>
+            <li>Exception handling — 2: วางโครงสร้าง exception handler ของ scene controller และ lobby</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> กระจายไปทั่วหลายส่วน ไม่กระจุกตัว — หมวดที่มากที่สุด:
+          <ul>
+            <li>Lobby / networking — 4: ซิงค์สถานะตอน leave/kick, ล็อก input ตอนโหลดเข้า lobby</li>
+            <li>Stage / material / art — 3: ลิงก์ shadow material เสีย, พื้นผิวผิดปกติ, billboard พลิกกลับด้าน</li>
+            <li>Misc / hygiene — 3: บั๊ก slider ที่ไม่เรียก <code>Save()</code>, ล้าง error หลัง merge</li>
+            <li>Editor / debug tooling — 3: เพิ่ม <code>#if</code>-region guard, แก้ปัญหาเรียกฟังก์ชัน editor-only ตอน runtime</li>
+            <li>Character & movement — 3: กราฟิกกระตุกตอนเล่น activity animation, การ์ดกัน animator เป็น null, แก้จุดยิง ray ของ ground-snap</li>
+            <li>Camera — 3: อาการ decollider ผิดปกติ, กล้องทะลุปราสาทใน park (แก้ 2 รอบ)</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> นอกเหนือจากงาน exception-handling overhaul:
+          <ul>
+            <li>Notify / popup UI — 4: ป้องกัน/เรียงลำดับ notify popup, ปลด block-UI อย่างสม่ำเสมอ</li>
+            <li>Misc / hygiene — 5: อัปเดต panel, project setting, prefab และ Firebase manager</li>
+            <li>Input / spectator — 3: เปิดใช้งาน input controller ใหม่, รีเซ็ตเป้าหมายของ spectator</li>
+            <li>Dev-build / diagnostics — 3: ปิดการรายงาน uncaught exception ของ Crashlytics, ตัดสคริปต์เฉพาะ dev build ออกจาก release</li>
+          </ul>
+        </li>
+        <li>ปล่อยเวอร์ชัน v0.1.24 → v0.1.28</li>
       </ul>
     </div>
   </div>
@@ -397,5 +435,6 @@
 <script src="../assets/js/city.js"></script>
 <script src="../assets/js/to-top.js"></script>
 <script src="../assets/js/tabs.js"></script>
+<script src="../assets/js/lang-switch.js"></script>
 </body>
 </html>

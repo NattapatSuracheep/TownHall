@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/css/back-link.css">
 <link rel="stylesheet" href="../assets/css/to-top.css">
 <link rel="stylesheet" href="../assets/css/tabs.css">
+<link rel="stylesheet" href="../assets/css/lang-switch.css">
 <style>
   :root{
     --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
@@ -148,7 +149,12 @@
   </div>
 
   <div class="tab-panel" data-panel="summary">
-    <div class="summary-note">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="th" type="button">TH</button>
+    </div>
+
+    <div class="summary-note active" data-lang-content="en">
       <span class="label">Note</span>
       <ul>
         <li>Split fairly evenly: park &amp; minigame content (14 commits), character &amp; movement tuning (14), addressables/build work (13).</li>
@@ -175,6 +181,36 @@
           </ul>
         </li>
         <li>Releases v0.1.14 → v0.1.19.</li>
+      </ul>
+    </div>
+
+    <div class="summary-note" data-lang-content="th">
+      <span class="label">Note</span>
+      <ul>
+        <li>แบ่งงานค่อนข้างเท่าๆ กัน: เนื้อหา park &amp; minigame (14 commits), ปรับจูน character &amp; movement (14), งาน addressables/build (13)</li>
+        <li>ฟีเจอร์เด่นของเดือนนี้: มินิเกมตกปลาใหม่ และระบบ side-notify</li>
+        <li><code>[add]</code> — 8 commits:
+          <ul>
+            <li>Side notify — 6: ระบบแจ้งเตือน gameplay/item/skill/ultimate-use พร้อม asset</li>
+            <li>Fishing minigame — 2: มินิเกมตกปลาใหม่พร้อมคันเบ็ด</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> หมวดที่มากที่สุด:
+          <ul>
+            <li>Park & minigame — 14: แก้ collider, occlusion, จุด spawn, UI/localization ของระบบตกปลา</li>
+            <li>Character & movement — 13: จัดการอาการติดกำแพง/ติดมุม, รีเซ็ต velocity/gravity ตอน respawn</li>
+            <li>Misc / hygiene — 8: เพิ่มการ์ดกัน null, ล้างปัญหาหลัง merge conflict</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> หมวดที่มากที่สุด:
+          <ul>
+            <li>Addressables / build — 15: refactor การโหลด addressable, จัดการ remote URL และ cache</li>
+            <li>Character & movement tuning — 14: ปรับจูนอาการติดกำแพง/ติดมุม, ปรับกล้องและการลงพื้น</li>
+            <li>Fishing / minigame — 11: fever bar, art asset, แก้ปัญหาเรียก API และ exception</li>
+            <li>Platform pads / art / occlusion — 9: เพิ่ม platform pad ใหม่, อัปเดต occlusion และ material ของแมพ</li>
+          </ul>
+        </li>
+        <li>ปล่อยเวอร์ชัน v0.1.14 → v0.1.19</li>
       </ul>
     </div>
   </div>
@@ -421,5 +457,6 @@
 <script src="../assets/js/city.js"></script>
 <script src="../assets/js/to-top.js"></script>
 <script src="../assets/js/tabs.js"></script>
+<script src="../assets/js/lang-switch.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/css/back-link.css">
 <link rel="stylesheet" href="../assets/css/to-top.css">
 <link rel="stylesheet" href="../assets/css/tabs.css">
+<link rel="stylesheet" href="../assets/css/lang-switch.css">
 <style>
   :root{
     --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
@@ -148,7 +149,12 @@
   </div>
 
   <div class="tab-panel" data-panel="summary">
-    <div class="summary-note">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="th" type="button">TH</button>
+    </div>
+
+    <div class="summary-note active" data-lang-content="en">
       <span class="label">Note</span>
       <ul>
         <li>Broad tuning month — no single dominant theme.</li>
@@ -174,6 +180,35 @@
           </ul>
         </li>
         <li>Releases v0.1.20 → v0.1.24.</li>
+      </ul>
+    </div>
+
+    <div class="summary-note" data-lang-content="th">
+      <span class="label">Note</span>
+      <ul>
+        <li>เดือนนี้เน้นปรับจูนกระจายทั่วระบบ — ไม่มีธีมหลักเด่นชัดเดียว</li>
+        <li><code>[add]</code> — 2 commits:
+          <ul>
+            <li>Systems / tools — 2: เครื่องมือ editor สำหรับ bake occlusion, VFX ชุดคอสตูมของ avatar</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> หมวดที่มากที่สุด:
+          <ul>
+            <li>Networking / match flow — 8: จัดลำดับ disconnect hub ก่อนเด้ง popup แจ้งพัง, จัดการ quick-join/error, แก้ตาม branch review</li>
+            <li>Stage / material / art — 7: คิว sorting ของ material, prefab reference หาย, แก้ shadow/atlas</li>
+            <li>Input / UI — 6: ข้อความ error ของ input, validate ช่อง input ด้วย regex, การ์ดกัน NaN ใน loading bar</li>
+            <li>Avatar / decoration — 6: ความเสถียรของ part-swap, แก้ VFX reload-storm, เสริมความแข็งแรงของ ownership check</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> หมวดที่มากที่สุด:
+          <ul>
+            <li>Stage / material / occlusion — 10: ปรับปรุง material และ occlusion ทั่วทุกแมพ</li>
+            <li>Addressable / activity system — 9: แก้ leak, เสริมความแข็งแรงของ token ownership, refactor แก้ race condition</li>
+            <li>Character & movement tuning — 8: ปรับจูน ground-snap/landing, คุมความเร็ว animation</li>
+            <li>Camera / Cinemachine — 8: ย้าย chase-cam ของ stage ไปใช้ Cinemachine ของแท้, แก้กล้องตอน jump/landing</li>
+          </ul>
+        </li>
+        <li>ปล่อยเวอร์ชัน v0.1.20 → v0.1.24</li>
       </ul>
     </div>
   </div>
@@ -407,5 +442,6 @@
 <script src="../assets/js/city.js"></script>
 <script src="../assets/js/to-top.js"></script>
 <script src="../assets/js/tabs.js"></script>
+<script src="../assets/js/lang-switch.js"></script>
 </body>
 </html>

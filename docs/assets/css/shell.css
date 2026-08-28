@@ -1,6 +1,15 @@
 /* Page shell: layout container + horizontal-scrollbar guard.
    Shared by index.html and reports/*.html. */
 
+/* Reserve the vertical scrollbar's gutter space always, whether or not the
+   page currently needs to scroll. Without this, switching tabs (Details is
+   much taller than Summary) or navigating between pages of different
+   heights makes the scrollbar appear/disappear, shifting all the content
+   sideways — this keeps the page width constant instead. */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* .aurora full-bleeds past .wrap using left:-10%/width:120% —
    its overflow can be wider than the visible viewport once a vertical
    scrollbar appears, which forces a horizontal scrollbar. Clip it here
