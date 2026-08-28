@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/css/city.css">
 <link rel="stylesheet" href="../assets/css/back-link.css">
 <link rel="stylesheet" href="../assets/css/to-top.css">
+<link rel="stylesheet" href="../assets/css/tabs.css">
 <style>
   :root{
     --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
@@ -140,6 +141,45 @@
     <div class="stat mod"><div class="n">~100</div><div class="l">Modified</div></div>
     <div class="stat rem"><div class="n">1</div><div class="l">Removed</div></div>
   </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="details" type="button">Details</button>
+    <button class="tab" data-tab="summary" type="button">Summary</button>
+  </div>
+
+  <div class="tab-panel" data-panel="summary">
+    <div class="summary-note">
+      <span class="label">Note</span>
+      <ul>
+        <li>Split fairly evenly: park &amp; minigame content (14 commits), character &amp; movement tuning (14), addressables/build work (13).</li>
+        <li>Headline features: a new fishing minigame and side-notify system.</li>
+        <li><code>[add]</code> — 8 commits:
+          <ul>
+            <li>Side notify — 6: gameplay/item/skill/ultimate-use notify system and assets.</li>
+            <li>Fishing minigame — 2: new fishing minigame and rod.</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> top categories:
+          <ul>
+            <li>Park & minigame — 14: colliders, occlusion, spawn points, fishing UI/localization fixes.</li>
+            <li>Character & movement — 13: wall-stuck/corner handling, respawn velocity/gravity reset.</li>
+            <li>Misc / hygiene — 8: null guards, merge-conflict cleanup.</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> top categories:
+          <ul>
+            <li>Addressables / build — 15: refactored addressable loading, remote-URL and cache handling.</li>
+            <li>Character & movement tuning — 14: wall-stuck/corner tuning, camera and landing adjustments.</li>
+            <li>Fishing / minigame — 11: fever bar, art assets, API-call and exception fixes.</li>
+            <li>Platform pads / art / occlusion — 9: new platform pads, map occlusion and material updates.</li>
+          </ul>
+        </li>
+        <li>Releases v0.1.14 → v0.1.19.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel active" data-panel="details">
 
   <!-- ADD -->
   <section class="tag-sec">
@@ -362,6 +402,8 @@
     </div>
   </section>
 
+  </div>
+
   <div class="skyline" aria-hidden="true"></div>
 
   <footer>
@@ -378,5 +420,6 @@
 <script src="../assets/js/comet.js"></script>
 <script src="../assets/js/city.js"></script>
 <script src="../assets/js/to-top.js"></script>
+<script src="../assets/js/tabs.js"></script>
 </body>
 </html>

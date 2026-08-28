@@ -1,10 +1,10 @@
 /* Page shell: layout container + horizontal-scrollbar guard.
    Shared by index.html and reports/*.html. */
 
-/* .skyline.docked and .aurora full-bleed past .wrap using 100vw/120% —
-   100vw includes the scrollbar's own width, so it's wider than the visible
-   viewport once a vertical scrollbar appears, which forces a horizontal
-   scrollbar. Clip it here instead of shrinking those elements. */
+/* .aurora full-bleeds past .wrap using left:-10%/width:120% —
+   its overflow can be wider than the visible viewport once a vertical
+   scrollbar appears, which forces a horizontal scrollbar. Clip it here
+   instead of shrinking the element. */
 html,
 body {
   overflow-x: hidden;

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/css/city.css">
 <link rel="stylesheet" href="../assets/css/back-link.css">
 <link rel="stylesheet" href="../assets/css/to-top.css">
+<link rel="stylesheet" href="../assets/css/tabs.css">
 <style>
   :root{
     --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
@@ -140,6 +141,47 @@
     <div class="stat mod"><div class="n">66</div><div class="l">Modified</div></div>
     <div class="stat rem"><div class="n">1</div><div class="l">Removed</div></div>
   </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="details" type="button">Details</button>
+    <button class="tab" data-tab="summary" type="button">Summary</button>
+  </div>
+
+  <div class="tab-panel" data-panel="summary">
+    <div class="summary-note">
+      <span class="label">Note</span>
+      <ul>
+        <li>Dominant theme: a large exception-handling overhaul.</li>
+        <li>38 of the 66 <code>[mod]</code> commits (plus both <code>[refactor]</code>-tagged ones) hardened exception handling across scenes, the network layer, and popup UI.</li>
+        <li><code>[add]</code> — 2 commits:
+          <ul>
+            <li>Exception handling — 2: scene-controller and lobby exception-handler scaffolding.</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> spread thinly across many areas — top categories:
+          <ul>
+            <li>Lobby / networking — 4: leave/kick state sync, input gating on lobby load.</li>
+            <li>Stage / material / art — 3: broken shadow-material link, texture anomaly, billboard flip.</li>
+            <li>Misc / hygiene — 3: slider <code>Save()</code> bug, post-merge error cleanup.</li>
+            <li>Editor / debug tooling — 3: <code>#if</code>-region guards, stray runtime call into an editor-only function.</li>
+            <li>Character & movement — 3: activity-animation glitch, null-animator guard, ground-snap ray-origin fix.</li>
+            <li>Camera — 3: decollider anomaly, castle clipping in park (fixed twice).</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> outside the exception-handling overhaul:
+          <ul>
+            <li>Notify / popup UI — 4: guarded/serialized notify popups, consistent block-UI release.</li>
+            <li>Misc / hygiene — 5: panel, project-setting, prefab, and Firebase-manager updates.</li>
+            <li>Input / spectator — 3: input-controller re-enable, spectator target reset.</li>
+            <li>Dev-build / diagnostics — 3: disabled Crashlytics uncaught-exception reporting, stripped dev-only scripts from release builds.</li>
+          </ul>
+        </li>
+        <li>Releases v0.1.24 → v0.1.28.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel active" data-panel="details">
 
   <!-- ADD -->
   <section class="tag-sec">
@@ -336,6 +378,8 @@
     </div>
   </section>
 
+  </div>
+
   <div class="skyline" aria-hidden="true"></div>
 
   <footer>
@@ -352,5 +396,6 @@
 <script src="../assets/js/comet.js"></script>
 <script src="../assets/js/city.js"></script>
 <script src="../assets/js/to-top.js"></script>
+<script src="../assets/js/tabs.js"></script>
 </body>
 </html>
