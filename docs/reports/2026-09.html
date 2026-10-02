@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Summary — September 2026 · nattapat.s</title>
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/backdrop.css">
+<link rel="stylesheet" href="../assets/css/stars.css">
+<link rel="stylesheet" href="../assets/css/clouds.css">
+<link rel="stylesheet" href="../assets/css/aurora.css">
+<link rel="stylesheet" href="../assets/css/comet.css">
+<link rel="stylesheet" href="../assets/css/city.css">
+<link rel="stylesheet" href="../assets/css/back-link.css">
+<link rel="stylesheet" href="../assets/css/to-top.css">
+<link rel="stylesheet" href="../assets/css/tabs.css">
+<link rel="stylesheet" href="../assets/css/lang-switch.css">
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
+    --text:#e6edf3; --muted:#9aa7b4; --chip:#0d1117;
+    --add:#3fb950; --add-bg:rgba(63,185,80,.12);
+    --fix:#f0883e; --fix-bg:rgba(240,136,62,.12);
+    --mod:#58a6ff; --mod-bg:rgba(88,166,255,.12);
+    --rem:#8b949e; --rem-bg:rgba(139,148,158,.12);
+    --accent:#a371f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5;
+    padding:24px 16px; -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  .hero{
+    background:linear-gradient(135deg,#1a2233 0%,#241a33 100%);
+    border:1px solid var(--border); border-radius:18px;
+    padding:32px 30px; margin-bottom:24px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; top:-40px; right:-40px; width:180px; height:180px;
+    background:radial-gradient(circle,var(--accent) 0%,transparent 70%); opacity:.22;
+  }
+  .hero h1{font-size:1.9rem; font-weight:700; letter-spacing:-.02em}
+  .hero .sub{color:var(--muted); margin-top:6px; font-size:.95rem}
+  .badge{
+    display:inline-block; margin-top:14px; padding:5px 12px; border-radius:999px;
+    background:rgba(163,113,247,.15); color:#d2b8ff; border:1px solid rgba(163,113,247,.35);
+    font-size:.8rem; font-weight:600;
+  }
+
+  /* Stat row */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:28px}
+  .stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:18px 16px; text-align:center; transition:transform .15s ease,border-color .15s;
+  }
+  .stat:hover{transform:translateY(-3px)}
+  .stat .n{font-size:2rem; font-weight:800; line-height:1}
+  .stat .l{font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:6px}
+  .stat.add{border-top:3px solid var(--add)} .stat.add .n{color:var(--add)}
+  .stat.fix{border-top:3px solid var(--fix)} .stat.fix .n{color:var(--fix)}
+  .stat.mod{border-top:3px solid var(--mod)} .stat.mod .n{color:var(--mod)}
+  .stat.rem{border-top:3px solid var(--rem)} .stat.rem .n{color:var(--rem)}
+
+  /* Tag section */
+  .tag-sec{margin-bottom:30px}
+  .tag-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    padding-bottom:10px; border-bottom:1px solid var(--border);
+  }
+  .tag-pill{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.85rem; font-weight:700; padding:4px 12px; border-radius:8px;
+  }
+  .tag-pill.add{background:var(--add-bg); color:var(--add)}
+  .tag-pill.fix{background:var(--fix-bg); color:var(--fix)}
+  .tag-pill.mod{background:var(--mod-bg); color:var(--mod)}
+  .tag-pill.rem{background:var(--rem-bg); color:var(--rem)}
+  .tag-head .desc{color:var(--text); font-weight:600; font-size:1rem}
+  .tag-head .cnt{color:var(--muted); font-size:.85rem; margin-left:auto}
+
+  /* Category cards grid */
+  .cats{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px}
+  .cat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:16px 18px; transition:border-color .15s;
+  }
+  .cat:hover{border-color:#3d4551}
+  .cat h3{
+    font-size:.82rem; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); margin-bottom:12px; font-weight:700;
+  }
+  .commit{display:flex; gap:10px; align-items:baseline; padding:4px 0}
+  .commit + .commit{border-top:1px dashed rgba(255,255,255,.05)}
+  .hash{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.74rem; color:#7ee787; background:var(--chip);
+    border:1px solid var(--border); padding:2px 7px; border-radius:6px;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .add .hash{color:#7ee787}
+  .msg{font-size:.9rem; color:#c9d4de}
+
+  .note{color:var(--muted); font-size:.85rem; font-style:italic}
+
+  footer{
+    text-align:center; color:var(--muted); font-size:.8rem;
+    margin-top:10px; padding-top:18px; border-top:1px solid var(--border);
+  }
+
+  @media(max-width:560px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="clouds"></div>
+  <div class="stars"></div>
+</div>
+
+<div class="comets" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; All reports</a>
+
+  <header class="hero">
+    <h1>Commit Summary — September 2026</h1>
+    <div class="sub">Dream Runner X · Unity Client &nbsp;·&nbsp; nattapat.s &nbsp;·&nbsp; 2026-09-01 → 2026-09-30</div>
+    <span class="badge">Releases v0.1.28 → v0.1.31</span>
+  </header>
+
+  <section class="stats">
+    <div class="stat add"><div class="n">14</div><div class="l">Added</div></div>
+    <div class="stat fix"><div class="n">61</div><div class="l">Fixed</div></div>
+    <div class="stat mod"><div class="n">62</div><div class="l">Modified</div></div>
+    <div class="stat rem"><div class="n">6</div><div class="l">Removed</div></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="details" type="button">Details</button>
+    <button class="tab" data-tab="summary" type="button">Summary</button>
+  </div>
+
+  <div class="tab-panel" data-panel="summary">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="th" type="button">TH</button>
+    </div>
+
+    <div class="summary-note active" data-lang-content="en">
+      <span class="label">Note</span>
+      <ul>
+        <li>No single dominant theme — a broad polish month, with <code>[fix]</code> (61) and <code>[mod]</code> (62) nearly even and spread across UI, character movement, stages, and addressable delivery.</li>
+        <li>Headline new features: spectator UI with a spectator counter, inverted-stage support (reversed side rank, right-to-left progress bar), and a dash run animation.</li>
+        <li><code>[add]</code> — 14 commits:
+          <ul>
+            <li>Stage / map content — 3: park dead collider, PlatformPad on map0003, missing stage thumbnail.</li>
+            <li>Inverted-stage support — 2: reversed side ranking and a right-to-left progress bar on inverted stages.</li>
+            <li>Spectator UI — 2: spectator UI and spectator counter info.</li>
+            <li>Avatar / preview — 2: local directional light per avatar preview camera, <code>IsUsePartHide</code> wired into the part-swap and slot-dependency modules.</li>
+            <li>Dev tooling / tests — 2: cheat to upgrade all instinct nodes, test coverage for <code>GuildException</code>'s account-empty delegation.</li>
+            <li>Other — 3: dash run animation, bag empty page, bundle for UI materials.</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> — 61 commits, top categories:
+          <ul>
+            <li>UI / HUD — 10: reward-slot load sequence and pivot, bag filter button, stage sign scrolling, spectator count badge, 0.0-byte download notify.</li>
+            <li>Character & movement — 9: jump-state soft lock, landing animation playing twice or sticking on Falling, wall-slide redirect, parabolic jump apex, activity-animation desync.</li>
+            <li>Avatar / costume / shop — 8: headwear decoration slots, shop costume reload and selected-character memory, shared avatar display controller, guild avatar clipping.</li>
+            <li>Networking / join room — 7: move-send desync, Park delta-roster merge, join-failure handling with password prompt, null match hub, invalid host URL.</li>
+            <li>Stage / map / material — 7: map0001 and map0002 colliders, map0015 occlusion, map0007 sea material, map0008 hellfire pillar sync.</li>
+            <li>Gameplay systems — 6: pool dropping destroyed entries, mystery-box sniped pickup, BGM on spectator entry, input callback removal, addressable dependency download failure.</li>
+            <li>Exception handling / popup — 5: exception-handling audit findings, navigation targets rewired to owner policy, two regressions corrected, multiple error popups.</li>
+            <li>Lobby status display — 4: name above head, overlap with chat bubble, display in gameplay and on the podium.</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> — 62 commits (12 of them routine bumps), top categories:
+          <ul>
+            <li>UI / HUD — 12: ready/unready status above head, leaderboard layout tweaks, Prompt-Light to Prompt-Medium font swap, small loading on preview load, chat and currency-bar tweaks.</li>
+            <li>Addressable / bundles — 10: addressable group and bundle reorganization, download reorder and speed-up, download panel update, CharacterDecoration folder merge.</li>
+            <li>Shader / render / project settings — 8: deterministic shader variant bake tool, shader warm-up controller, render pipeline and quality settings, <code>stripEngineCode</code> disabled, ios-support package.</li>
+            <li>Stage / map — 5: dead checkpoints on map0001 and map0002, connect NPC prefab replaced, unused object removed from map0004.</li>
+            <li>VFX / material — 4: dash VFX material, gacha particle polish, guardian particle material and colors.</li>
+            <li>Loading / performance — 3: faster scene / sub-scene loading, faster avatar load, parallelized panel hide/show tweens.</li>
+            <li>Camera — 3: map0011 camera and preview-stage camera, Cinemachine blend cleared on sequence stop.</li>
+            <li>Character & movement — 3: smoother jump, dash animation adjustment, send-move exception handling.</li>
+          </ul>
+        </li>
+        <li>Releases v0.1.28 → v0.1.31.</li>
+      </ul>
+    </div>
+
+    <div class="summary-note" data-lang-content="th">
+      <span class="label">Note</span>
+      <ul>
+        <li>เดือนนี้ไม่มีธีมหลักเพียงเรื่องเดียว — เป็นเดือนของการเก็บงานในวงกว้าง โดย <code>[fix]</code> (61) และ <code>[mod]</code> (62) มีจำนวนใกล้เคียงกัน กระจายไปทั้ง UI, การเคลื่อนที่ของตัวละคร, ด่าน และระบบส่งมอบ addressable</li>
+        <li>ฟีเจอร์ใหม่ที่เด่น: spectator UI พร้อมตัวนับผู้ชม, รองรับด่านแบบกลับด้าน (side rank เรียงกลับ, progress bar วิ่งจากขวาไปซ้าย) และแอนิเมชัน dash run</li>
+        <li><code>[add]</code> — 14 commits:
+          <ul>
+            <li>Stage / map content — 3: dead collider ใน park, PlatformPad ใน map0003, เพิ่ม thumbnail ของด่านที่ขาดไป</li>
+            <li>Inverted-stage support — 2: side rank เรียงกลับ และ progress bar แบบขวาไปซ้ายสำหรับด่านกลับด้าน</li>
+            <li>Spectator UI — 2: spectator UI และข้อมูลตัวนับผู้ชม</li>
+            <li>Avatar / preview — 2: directional light เฉพาะของกล้อง avatar preview แต่ละตัว, เชื่อม <code>IsUsePartHide</code> เข้ากับโมดูล part-swap และ slot-dependency</li>
+            <li>Dev tooling / tests — 2: cheat อัปเกรด instinct node ทั้งหมด, เพิ่ม test coverage ให้การ delegate กรณี account ว่างของ <code>GuildException</code></li>
+            <li>Other — 3: แอนิเมชัน dash run, หน้า bag ว่าง, bundle สำหรับ material บน UI</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> — 61 commits หมวดที่มากที่สุด:
+          <ul>
+            <li>UI / HUD — 10: ลำดับการโหลดและ pivot ของ reward slot, ปุ่ม filter ใน bag, ป้ายด่านไม่เลื่อน, badge จำนวนผู้ชม, notify ดาวน์โหลด 0.0 byte</li>
+            <li>Character & movement — 9: jump state ค้าง (soft lock), แอนิเมชัน landing เล่นซ้ำสองรอบหรือค้างที่ Falling, wall-slide redirect, จุดสูงสุดของการกระโดดแบบพาราโบลา, activity animation ไม่ซิงค์</li>
+            <li>Avatar / costume / shop — 8: decoration slot ของ headwear, การโหลดซ้ำและการจำตัวละครที่เลือกในร้าน costume, ใช้ avatar display controller ร่วมกัน, avatar ใน guild ถูกตัดขอบ</li>
+            <li>Networking / join room — 7: move-send desync, การ merge delta-roster ของ Park, จัดการ join ไม่สำเร็จพร้อม prompt รหัสผ่าน, match hub เป็น null, host URL ไม่ถูกต้อง</li>
+            <li>Stage / map / material — 7: collider ของ map0001 และ map0002, occlusion ของ map0015, material ทะเลของ map0007, การซิงค์ hellfire pillar ของ map0008</li>
+            <li>Gameplay systems — 6: pool ทิ้ง entry ที่ถูก destroy แล้ว, mystery box กรณีโดนแย่งเก็บ, BGM ตอนเข้าแมตช์ผ่าน spectator, ลบ input callback ตอน destroy, จัดการดาวน์โหลด dependency ของ addressable ไม่สำเร็จ</li>
+            <li>Exception handling / popup — 5: แก้ตามผล audit ของ exception handling, ปรับปลายทาง navigation ตาม owner policy, แก้ regression สองจุด, error popup ซ้อนหลายอัน</li>
+            <li>Lobby status display — 4: ชื่อเหนือหัว, ทับกับ chat bubble, การแสดงผลในเกมเพลย์และบน podium</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> — 62 commits (เป็น routine bump 12 รายการ) หมวดที่มากที่สุด:
+          <ul>
+            <li>UI / HUD — 12: สถานะ ready/unready เหนือหัว, ปรับ layout ของ leaderboard, เปลี่ยนฟอนต์ Prompt-Light เป็น Prompt-Medium, แสดง small loading ตอนโหลด preview, ปรับ chat และ currency bar</li>
+            <li>Addressable / bundles — 10: จัดระเบียบ addressable group และ bundle ใหม่, เรียงลำดับและเพิ่มความเร็วการดาวน์โหลด, อัปเดต download panel, รวมโฟลเดอร์ CharacterDecoration</li>
+            <li>Shader / render / project settings — 8: เครื่องมือ bake shader variant แบบ deterministic, shader warm-up controller, ตั้งค่า render pipeline และ quality, ปิด <code>stripEngineCode</code>, แพ็กเกจ ios-support</li>
+            <li>Stage / map — 5: dead checkpoint ใน map0001 และ map0002, เปลี่ยน prefab ของ connect NPC, ลบ object ที่ไม่ใช้ใน map0004</li>
+            <li>VFX / material — 4: material ของ dash VFX, ปรับ particle ของ gacha, material และสีของ guardian particle</li>
+            <li>Loading / performance — 3: โหลด scene / sub-scene เร็วขึ้น, โหลด avatar เร็วขึ้น, รัน tween ซ่อน/แสดง panel แบบขนาน</li>
+            <li>Camera — 3: กล้องและกล้อง preview stage ของ map0011, ล้าง Cinemachine blend เมื่อ sequence หยุด</li>
+            <li>Character & movement — 3: กระโดดลื่นขึ้น, ปรับแอนิเมชัน dash, จัดการ exception ตอนส่ง move</li>
+          </ul>
+        </li>
+        <li>ปล่อยเวอร์ชัน v0.1.28 → v0.1.31</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel active" data-panel="details">
+
+  <!-- ADD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill add">[add]</span>
+      <span class="desc">New features</span>
+      <span class="cnt">12 commits + 1 feat + 1 test</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Inverted-stage support</h3>
+        <div class="commit add"><span class="hash">a41e5b1e7</span><span class="msg">side rank : reverse ranking on inverted stages</span></div>
+        <div class="commit add"><span class="hash">fed69b099</span><span class="msg">progress bar : right-to-left mode for inverted stages</span></div>
+      </div>
+      <div class="cat">
+        <h3>Spectator UI</h3>
+        <div class="commit add"><span class="hash">6411fb20b</span><span class="msg">spectator ui</span></div>
+        <div class="commit add"><span class="hash">aaf879330</span><span class="msg">specator counter info</span></div>
+      </div>
+      <div class="cat">
+        <h3>Stage / map content</h3>
+        <div class="commit add"><span class="hash">fe6552832</span><span class="msg">park dead collider</span></div>
+        <div class="commit add"><span class="hash">a11ac8f63</span><span class="msg">missing stage thumnail</span></div>
+        <div class="commit add"><span class="hash">29e7ecb5f</span><span class="msg">PlatformPad to map0003</span></div>
+      </div>
+      <div class="cat">
+        <h3>Avatar / preview</h3>
+        <div class="commit add"><span class="hash">8a2bbfffa</span><span class="msg">local directional light on each avatar preview camera</span></div>
+        <div class="commit add"><span class="hash">aacb51e97</span><span class="msg">[Feat] Wire IsUsePartHide into part-swap and slot-dependency modules</span></div>
+      </div>
+      <div class="cat">
+        <h3>Character animation</h3>
+        <div class="commit add"><span class="hash">88b71c615</span><span class="msg">dash run animation</span></div>
+      </div>
+      <div class="cat">
+        <h3>UI</h3>
+        <div class="commit add"><span class="hash">dc18fd1ae</span><span class="msg">bag empty page</span></div>
+      </div>
+      <div class="cat">
+        <h3>Addressable</h3>
+        <div class="commit add"><span class="hash">91004afa7</span><span class="msg">bundle for material on ui</span></div>
+      </div>
+      <div class="cat">
+        <h3>Dev tooling / tests</h3>
+        <div class="commit add"><span class="hash">f06407d75</span><span class="msg">cheat: upgrade all instinct nodes for a character</span></div>
+        <div class="commit add"><span class="hash">381fae790</span><span class="msg">[test] add coverage for GuildException's account-empty delegation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIX -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill fix">[fix]</span>
+      <span class="desc">Bugfixes</span>
+      <span class="cnt">61 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Character & movement</h3>
+        <div class="commit"><span class="hash">111e508f2</span><span class="msg">jump state soft lock when velocity on y axis was 0 mid-state</span></div>
+        <div class="commit"><span class="hash">e3672b16b</span><span class="msg">fix more landing animation transition</span></div>
+        <div class="commit"><span class="hash">cd087ee59</span><span class="msg">landing animation playing twice before idle</span></div>
+        <div class="commit"><span class="hash">8e627cc64</span><span class="msg">avatar animation stuck on Falling after fast landing</span></div>
+        <div class="commit"><span class="hash">0d9d3603c</span><span class="msg">wall-slide redirect for run/jump movement instead of speed loss on contact</span></div>
+        <div class="commit"><span class="hash">1990a0a79</span><span class="msg">real parabolic jump apex + review fixes</span></div>
+        <div class="commit"><span class="hash">89a2962e2</span><span class="msg">character activity animation desync</span></div>
+        <div class="commit"><span class="hash">b3f6a9658</span><span class="msg">skill state duration</span></div>
+        <div class="commit"><span class="hash">f62ef46bd</span><span class="msg">character decal shadow rotation</span></div>
+      </div>
+      <div class="cat">
+        <h3>Networking / join room</h3>
+        <div class="commit"><span class="hash">e9b7fb5c5</span><span class="msg">Client-side follow-up for the Park delta-roster broadcast</span></div>
+        <div class="commit"><span class="hash">73f5949b0</span><span class="msg">Drop MoveAsync per-Frame send throttle; fix delta-roster merge in ParkHubClient</span></div>
+        <div class="commit"><span class="hash">0d6c98768</span><span class="msg">Move-send desync: fix aliased snapshot, add standstill guarantee, idle-hold regression</span></div>
+        <div class="commit"><span class="hash">d2844bcb8</span><span class="msg">join room : refresh program list on join failure while in GameStandby</span></div>
+        <div class="commit"><span class="hash">d5c76bd5e</span><span class="msg">join room : show password prompt, return to GameStandby on join failure</span></div>
+        <div class="commit"><span class="hash">64800b9df</span><span class="msg">join match hub null</span></div>
+        <div class="commit"><span class="hash">c09771063</span><span class="msg">invalid host url on start game</span></div>
+      </div>
+      <div class="cat">
+        <h3>Lobby status display</h3>
+        <div class="commit"><span class="hash">5bddbcfaf</span><span class="msg">lobby status name above head</span></div>
+        <div class="commit"><span class="hash">a055cdf39</span><span class="msg">lobby status overlap with chat bubble</span></div>
+        <div class="commit"><span class="hash">c31ba12f8</span><span class="msg">lobby status display in game play</span></div>
+        <div class="commit"><span class="hash">211a75309</span><span class="msg">podium player lobby status display</span></div>
+      </div>
+      <div class="cat">
+        <h3>Stage / map / material</h3>
+        <div class="commit"><span class="hash">d6425b98f</span><span class="msg">map0002 door collider size</span></div>
+        <div class="commit"><span class="hash">ed8327181</span><span class="msg">hellfire pillar : initialize the map0008 pillars and keep their sync sequence alive</span></div>
+        <div class="commit"><span class="hash">05c0c82ca</span><span class="msg">map0015 occlusion</span></div>
+        <div class="commit"><span class="hash">6c95b4701</span><span class="msg">map0007 sea material</span></div>
+        <div class="commit"><span class="hash">2add7d9bf</span><span class="msg">map0001 ground collider</span></div>
+        <div class="commit"><span class="hash">8291b9aed</span><span class="msg">map0001 collider offset</span></div>
+        <div class="commit"><span class="hash">20530d4ae</span><span class="msg">silence uninitialized-structure guard in TriggerStructureComponent</span></div>
+      </div>
+      <div class="cat">
+        <h3>Avatar / costume / shop</h3>
+        <div class="commit"><span class="hash">f5f64aeb3</span><span class="msg">headwear chw0049/chw0050/chw0088 decoration slot None -&gt; Headwear</span></div>
+        <div class="commit"><span class="hash">45b5169bc</span><span class="msg">shop costume select reloads only changed slots</span></div>
+        <div class="commit"><span class="hash">1a574fce0</span><span class="msg">shop costume browser forgets selected character on tab/state switch</span></div>
+        <div class="commit"><span class="hash">29551e636</span><span class="msg">costume UI: loading icon + silence redundant tween state warnings</span></div>
+        <div class="commit"><span class="hash">f9ef90513</span><span class="msg">show loading icon instead of hiding avatar display</span></div>
+        <div class="commit"><span class="hash">2eb791301</span><span class="msg">share single AvatarModelDisplayController instance across all preview screens</span></div>
+        <div class="commit"><span class="hash">f70187881</span><span class="msg">guild header overlap with other avatar model display</span></div>
+        <div class="commit"><span class="hash">752cca17a</span><span class="msg">guild member avatar clip</span></div>
+      </div>
+      <div class="cat">
+        <h3>Exception handling / popup</h3>
+        <div class="commit"><span class="hash">f89f193b1</span><span class="msg">resolve exception-handling audit findings across scenes, guild, chat, and settings</span></div>
+        <div class="commit"><span class="hash">0c9eedf27</span><span class="msg">rewire exception-handling navigation targets to owner policy, close remaining audit gaps</span></div>
+        <div class="commit"><span class="hash">f58043845</span><span class="msg">correct two regressions from the exception-handling policy commit</span></div>
+        <div class="commit"><span class="hash">ca95c8721</span><span class="msg">multiple error popup</span></div>
+        <div class="commit"><span class="hash">78ac1939b</span><span class="msg">release isModalActive guard when CloseUiBlock throws</span></div>
+      </div>
+      <div class="cat">
+        <h3>UI / HUD</h3>
+        <div class="commit"><span class="hash">cd6fd1d92</span><span class="msg">runner info record map sprite released twice</span></div>
+        <div class="commit"><span class="hash">087e3106a</span><span class="msg">notify download 0.0 byte</span></div>
+        <div class="commit"><span class="hash">440ee2454</span><span class="msg">spectator count badge : tap-through, layout, full-roster disable</span></div>
+        <div class="commit"><span class="hash">d52115945</span><span class="msg">reward slot ui load sequence</span></div>
+        <div class="commit"><span class="hash">4e29b3297</span><span class="msg">reward slot notify pivot not center</span></div>
+        <div class="commit"><span class="hash">4422bc487</span><span class="msg">stage reward display not hide text when re-appear</span></div>
+        <div class="commit"><span class="hash">e0b9db041</span><span class="msg">filter button missing when un-filter all item category in bag</span></div>
+        <div class="commit"><span class="hash">ff13fd08e</span><span class="msg">park ui text</span></div>
+        <div class="commit"><span class="hash">b34a1cf16</span><span class="msg">rank info disply</span></div>
+        <div class="commit"><span class="hash">a70c24993</span><span class="msg">stage sign not scrolling</span></div>
+      </div>
+      <div class="cat">
+        <h3>Camera</h3>
+        <div class="commit"><span class="hash">2063abca5</span><span class="msg">restore CinemachineBrain default blend after camera volume exit</span></div>
+      </div>
+      <div class="cat">
+        <h3>Gameplay systems</h3>
+        <div class="commit"><span class="hash">eec230c66</span><span class="msg">pool: drop destroyed entries on Take instead of trusting the stack</span></div>
+        <div class="commit"><span class="hash">2a7e39575</span><span class="msg">mystery box: distinguish sniped pickup from a real grant</span></div>
+        <div class="commit"><span class="hash">5b3b1bc0a</span><span class="msg">BGM not changing when entering match via spectator</span></div>
+        <div class="commit"><span class="hash">3f10db125</span><span class="msg">input callback not remove when destroy</span></div>
+        <div class="commit"><span class="hash">5f5a80bc5</span><span class="msg">duplicate update call to entity</span></div>
+        <div class="commit"><span class="hash">545a90fd8</span><span class="msg">handle addressable download dependency fail</span></div>
+      </div>
+      <div class="cat">
+        <h3>Misc / hygiene</h3>
+        <div class="commit"><span class="hash">7066b3c4d</span><span class="msg">resolve pre-existing bugs found by branch review</span></div>
+        <div class="commit"><span class="hash">f5f332f88</span><span class="msg">log text : replace em dash with hyphen in runtime strings</span></div>
+        <div class="commit"><span class="hash">1a68b4b02</span><span class="msg">test editor asmdef use guids</span></div>
+        <div class="commit"><span class="hash">eade59013</span><span class="msg">conflict after merged</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill mod">[mod]</span>
+      <span class="desc">Changes & tuning</span>
+      <span class="cnt">60 commits + 1 perf + 1 untagged</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>UI / HUD</h3>
+        <div class="commit"><span class="hash">a1719d580</span><span class="msg">add redy / unready status above head</span></div>
+        <div class="commit"><span class="hash">f0f5f6a28</span><span class="msg">leaderboard subscene layout tweaks</span></div>
+        <div class="commit"><span class="hash">d2fffc1d2</span><span class="msg">swap obsolete Prompt-Light SDF fonts to Prompt-Medium SDF</span></div>
+        <div class="commit"><span class="hash">09a33fd5f</span><span class="msg">show small loading when load preview</span></div>
+        <div class="commit"><span class="hash">71b2d9015</span><span class="msg">set default sprite on reward slot</span></div>
+        <div class="commit"><span class="hash">521c01d4c</span><span class="msg">chat : clear last received message on park enter</span></div>
+        <div class="commit"><span class="hash">a364d2255</span><span class="msg">disahle chat debug button</span></div>
+        <div class="commit"><span class="hash">7de39362f</span><span class="msg">disable currency bar in running program</span></div>
+        <div class="commit"><span class="hash">347a7a695</span><span class="msg">member name text too long</span></div>
+        <div class="commit"><span class="hash">cfb86b25a</span><span class="msg">change prefab ui label</span></div>
+        <div class="commit"><span class="hash">de4d26dc4</span><span class="msg">fix uitween warning</span></div>
+        <div class="commit"><span class="hash">3c4629fd0</span><span class="msg">disable light culling mask on "DisplayAvatarOnUi"</span></div>
+      </div>
+      <div class="cat">
+        <h3>Addressable / bundles</h3>
+        <div class="commit"><span class="hash">4bbc516b1</span><span class="msg">organize addressable group</span></div>
+        <div class="commit"><span class="hash">d412ac116</span><span class="msg">organize addressable</span></div>
+        <div class="commit"><span class="hash">77e4a7227</span><span class="msg">organize more assets bundle</span></div>
+        <div class="commit"><span class="hash">3204491c5</span><span class="msg">sorting bundle</span></div>
+        <div class="commit"><span class="hash">5a04da641</span><span class="msg">Merge CharacterDecoration Assets folders into their Prefab folders</span></div>
+        <div class="commit"><span class="hash">60abdc65f</span><span class="msg">update missing assets in addressable</span></div>
+        <div class="commit"><span class="hash">db42dd37f</span><span class="msg">update missing assets label</span></div>
+        <div class="commit"><span class="hash">0150a2d02</span><span class="msg">reorder download assets</span></div>
+        <div class="commit"><span class="hash">5f5c26d67</span><span class="msg">increase addressable download speed</span></div>
+        <div class="commit"><span class="hash">721715d2f</span><span class="msg">update addressable download panel</span></div>
+      </div>
+      <div class="cat">
+        <h3>Shader / render / project settings</h3>
+        <div class="commit"><span class="hash">4e234de9b</span><span class="msg">deterministic shader variant bake tool, fix warm-up cache clear</span></div>
+        <div class="commit"><span class="hash">8e39264e6</span><span class="msg">update shader warm up controller</span></div>
+        <div class="commit"><span class="hash">5a30e32e7</span><span class="msg">update shader variant</span></div>
+        <div class="commit"><span class="hash">4ff8cda3e</span><span class="msg">update render pipeline setting</span></div>
+        <div class="commit"><span class="hash">645f6ecb3</span><span class="msg">update quality settings</span></div>
+        <div class="commit"><span class="hash">7c210adca</span><span class="msg">update project setting</span></div>
+        <div class="commit"><span class="hash">1f2a81cac</span><span class="msg">disable stripEngineCode</span></div>
+        <div class="commit"><span class="hash">66275f825</span><span class="msg">ios-support package</span></div>
+      </div>
+      <div class="cat">
+        <h3>Loading / performance</h3>
+        <div class="commit"><span class="hash">d28d0658f</span><span class="msg">speed up scene / sub-scene loading</span></div>
+        <div class="commit"><span class="hash">8e08bcb7e</span><span class="msg">speed up avatar load</span></div>
+        <div class="commit"><span class="hash">34e58a8d5</span><span class="msg">[perf] parallelize independent panel hide/show tween pairs</span></div>
+      </div>
+      <div class="cat">
+        <h3>Stage / map</h3>
+        <div class="commit"><span class="hash">c73aeba48</span><span class="msg">add dead checkpoint to map0001</span></div>
+        <div class="commit"><span class="hash">0ac2a01aa</span><span class="msg">adjust map0002 dead checkpoint</span></div>
+        <div class="commit"><span class="hash">e49891f3c</span><span class="msg">adjust more map0002 dead check point</span></div>
+        <div class="commit"><span class="hash">25b7b70a4</span><span class="msg">replace connect npc prefab</span></div>
+        <div class="commit"><span class="hash">a58a1c842</span><span class="msg">remove unuse objcet in map0004</span></div>
+      </div>
+      <div class="cat">
+        <h3>Camera</h3>
+        <div class="commit"><span class="hash">30e833c96</span><span class="msg">adjust map0011 camera</span></div>
+        <div class="commit"><span class="hash">86b5aafed</span><span class="msg">adjust map0011 preview stage cam</span></div>
+        <div class="commit"><span class="hash">418aae705</span><span class="msg">clear cinemachine blend when sequence stop</span></div>
+      </div>
+      <div class="cat">
+        <h3>Character & movement</h3>
+        <div class="commit"><span class="hash">7f0aaadca</span><span class="msg">make jump more smooth</span></div>
+        <div class="commit"><span class="hash">75d178ccb</span><span class="msg">adjust dash animation</span></div>
+        <div class="commit"><span class="hash">3e8cbfa92</span><span class="msg">handle character send move exception</span></div>
+      </div>
+      <div class="cat">
+        <h3>VFX / material</h3>
+        <div class="commit"><span class="hash">c68b7c38a</span><span class="msg">update dash vfx material</span></div>
+        <div class="commit"><span class="hash">1da98716a</span><span class="msg">polish gacha particle</span></div>
+        <div class="commit"><span class="hash">a2373b214</span><span class="msg">change guardian particle material</span></div>
+        <div class="commit"><span class="hash">e1d62e7a2</span><span class="msg">update guardian blue / gold color</span></div>
+      </div>
+      <div class="cat">
+        <h3>Misc / hygiene</h3>
+        <div class="commit"><span class="hash">c69726222</span><span class="msg">change Application.Quit() to GameManager.Instance.QuitGameAsync()</span></div>
+        <div class="commit"><span class="hash">a48907e2d</span><span class="msg">chage to use threshold value from config</span></div>
+      </div>
+      <div class="cat">
+        <h3>Routine bumps <span class="note">(not itemized)</span></h3>
+        <div class="commit"><span class="hash">submod</span><span class="msg">submodule ×7</span></div>
+        <div class="commit"><span class="hash">version</span><span class="msg">application version ×4</span></div>
+        <div class="commit"><span class="hash">l10n</span><span class="msg">localization ×1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REM -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill rem">[rem]</span>
+      <span class="desc">Removed</span>
+      <span class="cnt">6 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Cleanup</h3>
+        <div class="commit"><span class="hash">0686f112e</span><span class="msg">obsolete font</span></div>
+        <div class="commit"><span class="hash">36edfe90f</span><span class="msg">unuse addressable group</span></div>
+        <div class="commit"><span class="hash">5df9cfe7c</span><span class="msg">remove empty folder</span></div>
+        <div class="commit"><span class="hash">efef5a8fc</span><span class="msg">remove comment</span></div>
+        <div class="commit"><span class="hash">a9e02c347</span><span class="msg">log</span></div>
+        <div class="commit"><span class="hash">afe4359ba</span><span class="msg">test log</span></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="skyline" aria-hidden="true"></div>
+
+  <footer>
+    Dream Runner X — Unity Client · Generated commit report · September 2026 · nattapat.s
+  </footer>
+
+</div>
+
+<button class="to-top" aria-label="Back to top">&uarr;</button>
+
+<script src="../assets/js/stars.js"></script>
+<script src="../assets/js/clouds.js"></script>
+<script src="../assets/js/aurora.js"></script>
+<script src="../assets/js/comet.js"></script>
+<script src="../assets/js/city.js"></script>
+<script src="../assets/js/to-top.js"></script>
+<script src="../assets/js/tabs.js"></script>
+<script src="../assets/js/lang-switch.js"></script>
+</body>
+</html>
