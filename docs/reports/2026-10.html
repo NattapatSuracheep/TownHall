@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Summary — October 2026 · nattapat.s</title>
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/backdrop.css">
+<link rel="stylesheet" href="../assets/css/stars.css">
+<link rel="stylesheet" href="../assets/css/clouds.css">
+<link rel="stylesheet" href="../assets/css/aurora.css">
+<link rel="stylesheet" href="../assets/css/comet.css">
+<link rel="stylesheet" href="../assets/css/city.css">
+<link rel="stylesheet" href="../assets/css/back-link.css">
+<link rel="stylesheet" href="../assets/css/to-top.css">
+<link rel="stylesheet" href="../assets/css/tabs.css">
+<link rel="stylesheet" href="../assets/css/lang-switch.css">
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
+    --text:#e6edf3; --muted:#9aa7b4; --chip:#0d1117;
+    --add:#3fb950; --add-bg:rgba(63,185,80,.12);
+    --fix:#f0883e; --fix-bg:rgba(240,136,62,.12);
+    --mod:#58a6ff; --mod-bg:rgba(88,166,255,.12);
+    --rem:#8b949e; --rem-bg:rgba(139,148,158,.12);
+    --accent:#a371f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5;
+    padding:24px 16px; -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  .hero{
+    background:linear-gradient(135deg,#1a2233 0%,#241a33 100%);
+    border:1px solid var(--border); border-radius:18px;
+    padding:32px 30px; margin-bottom:24px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; top:-40px; right:-40px; width:180px; height:180px;
+    background:radial-gradient(circle,var(--accent) 0%,transparent 70%); opacity:.22;
+  }
+  .hero h1{font-size:1.9rem; font-weight:700; letter-spacing:-.02em}
+  .hero .sub{color:var(--muted); margin-top:6px; font-size:.95rem}
+  .badge{
+    display:inline-block; margin-top:14px; padding:5px 12px; border-radius:999px;
+    background:rgba(163,113,247,.15); color:#d2b8ff; border:1px solid rgba(163,113,247,.35);
+    font-size:.8rem; font-weight:600;
+  }
+
+  /* Stat row */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:28px}
+  .stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:18px 16px; text-align:center; transition:transform .15s ease,border-color .15s;
+  }
+  .stat:hover{transform:translateY(-3px)}
+  .stat .n{font-size:2rem; font-weight:800; line-height:1}
+  .stat .l{font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:6px}
+  .stat.add{border-top:3px solid var(--add)} .stat.add .n{color:var(--add)}
+  .stat.fix{border-top:3px solid var(--fix)} .stat.fix .n{color:var(--fix)}
+  .stat.mod{border-top:3px solid var(--mod)} .stat.mod .n{color:var(--mod)}
+  .stat.rem{border-top:3px solid var(--rem)} .stat.rem .n{color:var(--rem)}
+
+  /* Tag section */
+  .tag-sec{margin-bottom:30px}
+  .tag-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    padding-bottom:10px; border-bottom:1px solid var(--border);
+  }
+  .tag-pill{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.85rem; font-weight:700; padding:4px 12px; border-radius:8px;
+  }
+  .tag-pill.add{background:var(--add-bg); color:var(--add)}
+  .tag-pill.fix{background:var(--fix-bg); color:var(--fix)}
+  .tag-pill.mod{background:var(--mod-bg); color:var(--mod)}
+  .tag-pill.rem{background:var(--rem-bg); color:var(--rem)}
+  .tag-head .desc{color:var(--text); font-weight:600; font-size:1rem}
+  .tag-head .cnt{color:var(--muted); font-size:.85rem; margin-left:auto}
+
+  /* Category cards grid */
+  .cats{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px}
+  .cat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:16px 18px; transition:border-color .15s;
+  }
+  .cat:hover{border-color:#3d4551}
+  .cat h3{
+    font-size:.82rem; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); margin-bottom:12px; font-weight:700;
+  }
+  .commit{display:flex; gap:10px; align-items:baseline; padding:4px 0}
+  .commit + .commit{border-top:1px dashed rgba(255,255,255,.05)}
+  .hash{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.74rem; color:#7ee787; background:var(--chip);
+    border:1px solid var(--border); padding:2px 7px; border-radius:6px;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .add .hash{color:#7ee787}
+  .msg{font-size:.9rem; color:#c9d4de}
+
+  .note{color:var(--muted); font-size:.85rem; font-style:italic}
+
+  footer{
+    text-align:center; color:var(--muted); font-size:.8rem;
+    margin-top:10px; padding-top:18px; border-top:1px solid var(--border);
+  }
+
+  @media(max-width:560px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="clouds"></div>
+  <div class="stars"></div>
+</div>
+
+<div class="comets" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; All reports</a>
+
+  <header class="hero">
+    <h1>Commit Summary — October 2026</h1>
+    <div class="sub">King Of Ashes · Unity Client + Magic-Onion &amp; Dream Runner X · Unity Client &nbsp;·&nbsp; nattapat.s &nbsp;·&nbsp; 2026-10-01 → 2026-10-30</div>
+    <span class="badge">Releases King Of Ashes v0.0.2 → v0.0.6 · Dream Runner X v0.1.31 → v0.1.33</span>
+  </header>
+
+  <section class="stats">
+    <div class="stat add"><div class="n">51</div><div class="l">Added</div></div>
+    <div class="stat fix"><div class="n">37</div><div class="l">Fixed</div></div>
+    <div class="stat mod"><div class="n">90</div><div class="l">Modified</div></div>
+    <div class="stat rem"><div class="n">12</div><div class="l">Removed</div></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="details" type="button">Details</button>
+    <button class="tab" data-tab="summary" type="button">Summary</button>
+  </div>
+
+  <div class="tab-panel" data-panel="summary">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="th" type="button">TH</button>
+    </div>
+
+    <div class="summary-note active" data-lang-content="en">
+      <span class="label">Note</span>
+      <ul>
+        <li>Dominant theme: the move to King Of Ashes — 178 of 190 commits land in the King Of Ashes Unity client (146) and its magic-onion realtime server (32). Dream Runner X got 12 wrap-up commits on 2026-10-01 → 2026-10-02.</li>
+        <li>Headline new features: the Kingdom window (members, ranks, invites, join requests, recruitment, commissions, quest panel), NotifyManager and AnnouncementManager with server pushes, the avatar costume panel, the Skill editor and Skill Sandbox, and localization on the Unity Localization package with a Thai font.</li>
+        <li><code>[add]</code> — 51 commits:
+          <ul>
+            <li>Kingdom window, ranks &amp; confirms — 8: kingdom window with join requests and server-pushed refresh, invite and rank permission windows, online/offline member lists with promote and demote, king transfer on delete, confirms for delete, make-king, leave and kick.</li>
+            <li>Kingdom hub (magic-onion) — 3: start a clash, leave and kick on <code>KingdomMapHub</code>, <code>OnKingdomChanged</code> push, online members of the caller's kingdom.</li>
+            <li>Kingdom recruitment &amp; member ranks — 3: recruitment mode set by dropdown with Closed kingdoms refusing a join, Open / Need Approve listing label, four member ranks with a Visitor permission button.</li>
+            <li>Kingdom commission &amp; quest — 4: commission window (list, issue, submit, cancel, feed), commission submit through the gaming hub, kingdom system quest panel and hub calls.</li>
+            <li>Notify / announcement — 2: <code>NotifyManager</code> and <code>AnnouncementManager</code>, popups and announcements pushed over the gaming hub.</li>
+            <li>Skill editor &amp; sandbox — 7: inspector sections and effect/VFX windows, Scene view handles, moving effects across phases, Sandbox animator playback, caster picker, timeline bar and player avatar, Export Skills refusing rule problems, MissingIcon for skills with no icon.</li>
+            <li>Skill gameplay &amp; VFX — 8: cast on the upper body while walking, hold skills, skill indicator looks, combat VFX on bones, test skill VFX, shared <code>SkillRuleProblems</code>, status pushes to every viewer, zones bound to their phase.</li>
+            <li>Avatar &amp; costume — 9: DRX avatar import with KoA avatar v2 and a parts panel, Ida Faber packs and backend, class bodies and new monsters, avatar costume panel, presenter and HUD button, costume change on the map hubs.</li>
+            <li>Localization — 4: <code>LocalizationManager</code> on <code>GameManager</code>, Thai Text Care with the Mitr font, a localization test window, a test text reading global variables.</li>
+            <li>Dev tooling / tests — 3: console command, <code>PlayerEntityCache.HoldsRank</code> tests, costume save asserted against the api.</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> — 37 commits, top categories:
+          <ul>
+            <li>Kingdom — 12: demote stops at rank-4, recruitment accepts only an exact mode name, <code>CommissionManagement</code> permission listed, visitor grant refusal, several review-fix rounds on the window, reads, hub and commissions.</li>
+            <li>Tests — 8: play mode input on an unfocused Editor, <code>KingdomJoinRefreshTests</code>, <code>BuildValidationTests</code> restoring Addressable scene entries, kingdom tests building rank-4 members.</li>
+            <li>Avatar &amp; costume — 6: avatar loading races and owner-driven lifecycle, animator override covering every layer, override remap, costume review findings.</li>
+            <li>Dream Runner X — 4: fade out from a running program, missing-glyph warnings in the debug console, leaderboard avatar cut off.</li>
+            <li>Skill / VFX — 3: hit VFX skipped on fast hits, instant channel with an empty effect slot, editor <code>?</code> button alignment.</li>
+            <li>Localization / notify — 3: review fixes on the localization move, localization state reset on play mode entry, notify review fixes.</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> — 90 commits (29 of them routine bumps), top categories:
+          <ul>
+            <li>Avatar restructure — 20: DRX library merged into King Of Ashes as Kor then renamed Koa, <code>KoaAnimController</code> with per-base overrides, removable body backends, IdaFaber avatars converted to DRX, costumes made base-aware, costume sent as a game state field group.</li>
+            <li>Skill editor, sandbox &amp; rules — 13: phase colours and window banners, effect and VFX cards, one 1/60 s Sandbox tick, skill assets moved into <code>Assets/KingOfAshes/Skill</code>, shared <code>StatusRuleProblems</code>, Skill.json and Status.json re-exported.</li>
+            <li>Kingdom — 12: window split into section controllers, one read after an own action, full kingdom map falls back with a popup, members and visitors capped apart under 200, visitor settings wait for the api.</li>
+            <li>Dream Runner X — 7: jump and Fly skill state tweaks, rank info hidden in battle royal, empty page, map occlusion update.</li>
+            <li>Project settings / hygiene — 5: project and texture import settings, <code>ForgetWithExceptionLog</code>, <code>UpdatedEntity</code> id nullability follow-ups.</li>
+            <li>Localization — 4: moved onto the Unity Localization package, smart strings with named placeholders, every player UI screen localized, text data loaded from Addressables.</li>
+          </ul>
+        </li>
+        <li><code>[rem]</code> — 12 commits: removed bag equip slot (client and server), unused monster bodies, IdaFaber assets, the Ida backend, client-only kingdom delete guard, clash start.</li>
+        <li>Releases King Of Ashes v0.0.2 → v0.0.6 · Dream Runner X v0.1.31 → v0.1.33.</li>
+      </ul>
+    </div>
+
+    <div class="summary-note" data-lang-content="th">
+      <span class="label">Note</span>
+      <ul>
+        <li>ธีมหลัก: ย้ายมาทำ King Of Ashes — 178 จาก 190 commits อยู่ใน King Of Ashes Unity client (146) และ magic-onion realtime server (32) ส่วน Dream Runner X มี 12 commits เก็บงานช่วง 2026-10-01 → 2026-10-02</li>
+        <li>ฟีเจอร์ใหม่ที่เด่น: หน้าต่าง Kingdom (สมาชิก, rank, เชิญ, คำขอเข้าร่วม, recruitment, commission, quest panel), NotifyManager และ AnnouncementManager พร้อม push จาก server, หน้าต่าง costume ของ avatar, Skill editor และ Skill Sandbox, ย้าย localization ไปใช้แพ็กเกจ Unity Localization พร้อมฟอนต์ภาษาไทย</li>
+        <li><code>[add]</code> — 51 commits:
+          <ul>
+            <li>Kingdom window, ranks &amp; confirms — 8: หน้าต่าง kingdom พร้อมคำขอเข้าร่วมและ refresh ที่ server push มา, หน้าต่างเชิญและสิทธิ์ของ rank, รายชื่อสมาชิก online/offline พร้อม promote และ demote, โอนตำแหน่ง king ตอนลบ kingdom, popup ยืนยันการลบ, แต่งตั้ง king, ออก และเตะสมาชิก</li>
+            <li>Kingdom hub (magic-onion) — 3: เริ่ม clash, ออกและเตะสมาชิกบน <code>KingdomMapHub</code>, push <code>OnKingdomChanged</code>, รายชื่อสมาชิกที่ online ของ kingdom ผู้เรียก</li>
+            <li>Kingdom recruitment &amp; member ranks — 3: ตั้ง recruitment mode ผ่าน dropdown และ kingdom ที่ Closed ปฏิเสธการเข้าร่วม, ป้าย Open / Need Approve ในรายการ, สมาชิกสี่ rank พร้อมปุ่มสิทธิ์ Visitor</li>
+            <li>Kingdom commission &amp; quest — 4: หน้าต่าง commission (รายการ, ออก, ส่ง, ยกเลิก, feed), ส่ง commission ผ่าน gaming hub, quest panel ของ kingdom และการเรียก hub</li>
+            <li>Notify / announcement — 2: <code>NotifyManager</code> และ <code>AnnouncementManager</code>, push popup และประกาศผ่าน gaming hub</li>
+            <li>Skill editor &amp; sandbox — 7: section ใน inspector และหน้าต่าง effect/VFX, handle ใน Scene view, ย้าย effect ข้าม phase, เล่น animator ใน Sandbox, เลือกผู้ร่าย, timeline bar และ avatar ผู้เล่น, Export Skills ปฏิเสธ skill ที่ผิดกฎ, MissingIcon สำหรับ skill ที่ไม่มีไอคอน</li>
+            <li>Skill gameplay &amp; VFX — 8: ร่ายด้วยท่อนบนขณะเดิน, skill แบบกดค้าง, หน้าตา skill indicator, combat VFX บน bone, VFX ของ skill ทดสอบ, <code>SkillRuleProblems</code> ที่ใช้ร่วมกัน, push status ถึงผู้ชมทุกคน, zone ผูกกับ phase</li>
+            <li>Avatar &amp; costume — 9: import avatar DRX พร้อม KoA avatar v2 และ parts panel, แพ็ก Ida Faber และ backend, body ตาม class และ monster ใหม่, หน้าต่าง costume, presenter และปุ่มบน HUD, เปลี่ยน costume บน map hub</li>
+            <li>Localization — 4: <code>LocalizationManager</code> บน <code>GameManager</code>, Thai Text Care กับฟอนต์ Mitr, หน้าต่างทดสอบ localization, ข้อความทดสอบที่อ่าน global variable</li>
+            <li>Dev tooling / tests — 3: console command, test ของ <code>PlayerEntityCache.HoldsRank</code>, ตรวจว่าการบันทึก costume ถึง api</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> — 37 commits หมวดที่มากที่สุด:
+          <ul>
+            <li>Kingdom — 12: demote หยุดที่ rank-4, recruitment รับเฉพาะชื่อ mode ที่ตรง, เพิ่มสิทธิ์ <code>CommissionManagement</code> ในรายการ, การปฏิเสธสิทธิ์ visitor, แก้ตาม review หลายรอบทั้งหน้าต่าง, การอ่านข้อมูล, hub และ commission</li>
+            <li>Tests — 8: input ใน play mode ตอน Editor ไม่ได้ focus, <code>KingdomJoinRefreshTests</code>, <code>BuildValidationTests</code> คืน Addressable scene entry, test kingdom สร้างสมาชิก rank-4</li>
+            <li>Avatar &amp; costume — 6: race ตอนโหลด avatar และ lifecycle ที่ owner ควบคุม, animator override ครบทุก layer, override remap, แก้ตาม review ของ costume</li>
+            <li>Dream Runner X — 4: fade out จาก running program, คำเตือน glyph หายใน debug console, avatar ใน leaderboard ถูกตัดขอบ</li>
+            <li>Skill / VFX — 3: hit VFX หายตอนโดนเร็ว, channel แบบ instant ที่มี effect slot ว่าง, ตำแหน่งปุ่ม <code>?</code> ใน editor</li>
+            <li>Localization / notify — 3: แก้ตาม review การย้าย localization, reset สถานะ localization ตอนเข้า play mode, แก้ตาม review ของ notify</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> — 90 commits (เป็น routine bump 29 รายการ) หมวดที่มากที่สุด:
+          <ul>
+            <li>Avatar restructure — 20: รวม library DRX เข้า King Of Ashes เป็น Kor แล้วเปลี่ยนชื่อเป็น Koa, <code>KoaAnimController</code> พร้อม override ต่อ base, body backend ที่ถอดออกได้, แปลง avatar IdaFaber เป็น DRX, costume รู้จัก base, ส่ง costume เป็น game state field group</li>
+            <li>Skill editor, sandbox &amp; rules — 13: สีของ phase และ banner ของหน้าต่าง, การ์ด effect และ VFX, tick 1/60 s เดียวใน Sandbox, ย้าย asset ของ skill ไป <code>Assets/KingOfAshes/Skill</code>, <code>StatusRuleProblems</code> ที่ใช้ร่วมกัน, export Skill.json และ Status.json ใหม่</li>
+            <li>Kingdom — 12: แยก controller ของหน้าต่างตาม section, อ่านข้อมูลครั้งเดียวหลัง action ของตัวเอง, map kingdom เต็มแล้ว fallback พร้อม popup, จำกัดสมาชิกและ visitor แยกกันภายใต้ 200, ตั้งค่า visitor รอ api</li>
+            <li>Dream Runner X — 7: ปรับ jump และ Fly skill state, ซ่อน rank info ใน battle royal, หน้าว่าง, อัปเดต occlusion ของ map</li>
+            <li>Project settings / hygiene — 5: project setting และ texture import setting, <code>ForgetWithExceptionLog</code>, ตาม nullability ของ id ใน <code>UpdatedEntity</code></li>
+            <li>Localization — 4: ย้ายไปใช้แพ็กเกจ Unity Localization, smart string พร้อม placeholder แบบมีชื่อ, localize หน้าจอ UI ผู้เล่นทั้งหมด, โหลดข้อมูลข้อความจาก Addressables</li>
+          </ul>
+        </li>
+        <li><code>[rem]</code> — 12 commits: ลบ bag equip slot (ทั้ง client และ server), body ของ monster ที่ไม่ใช้, asset IdaFaber, Ida backend, guard ลบ kingdom ฝั่ง client, การเริ่ม clash</li>
+        <li>ปล่อยเวอร์ชัน King Of Ashes v0.0.2 → v0.0.6 · Dream Runner X v0.1.31 → v0.1.33</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel active" data-panel="details">
+
+  <!-- ADD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill add">[add]</span>
+      <span class="desc">New features</span>
+      <span class="cnt">51 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Kingdom window, ranks &amp; confirms</h3>
+        <div class="commit add"><span class="hash">98e5ac986</span><span class="msg">Kingdom: window, join requests, kingdom map and server-pushed refresh</span></div>
+        <div class="commit add"><span class="hash">41fa82590</span><span class="msg">Kingdom: invite window and rank permission window</span></div>
+        <div class="commit add"><span class="hash">25e26d78f</span><span class="msg">Kingdom: online and offline member lists, promote and demote, view invite</span></div>
+        <div class="commit add"><span class="hash">4b8368298</span><span class="msg">Kingdom: rank names, rank dropdown, permission-gated actions</span></div>
+        <div class="commit add"><span class="hash">1b6d7a86c</span><span class="msg">Kingdom: placeholder buttons for the features the client does not offer yet</span></div>
+        <div class="commit add"><span class="hash">2913596ac</span><span class="msg">Kingdom: offer a king transfer when deleting a kingdom with members left</span></div>
+        <div class="commit add"><span class="hash">23f78383e</span><span class="msg">Kingdom: confirm the delete and the make-king through NotifyManager</span></div>
+        <div class="commit add"><span class="hash">5a356f752</span><span class="msg">Kingdom: confirm leave and kick through NotifyManager, and close stale confirms</span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom hub (magic-onion)</h3>
+        <div class="commit add"><span class="hash">15af496</span><span class="msg">KingdomMapHub: start a clash, leave the kingdom, kick a member <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">0133757</span><span class="msg">GamingHub: push OnKingdomChanged when a session's kingdom changes <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">ebb2b60</span><span class="msg">GamingHub: online members of the caller's kingdom <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom recruitment &amp; member ranks</h3>
+        <div class="commit add"><span class="hash">6ea1dcd77</span><span class="msg">Kingdom recruitment mode: read, set by dropdown, Closed kingdoms refuse join</span></div>
+        <div class="commit add"><span class="hash">1a980dfc7</span><span class="msg">Kingdom listing row: Open / Need Approve recruitment label</span></div>
+        <div class="commit add"><span class="hash">2d3cfce20</span><span class="msg">Kingdom: four member ranks, Visitor permission button and its popup</span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom commission &amp; quest</h3>
+        <div class="commit add"><span class="hash">ee9cf17cd</span><span class="msg">Kingdom commission window: list, issue, submit, cancel and feed</span></div>
+        <div class="commit add"><span class="hash">f57fd1b97</span><span class="msg">Kingdom system quest panel</span></div>
+        <div class="commit add"><span class="hash">8e938cc</span><span class="msg">Kingdom commission submit through the gaming hub <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">eea157b</span><span class="msg">Kingdom system quest hub calls <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Notify / announcement</h3>
+        <div class="commit add"><span class="hash">0a8ff1bd3</span><span class="msg">Add NotifyManager and AnnouncementManager</span></div>
+        <div class="commit add"><span class="hash">959d46f</span><span class="msg">Notify: push popups and announcements to clients over the gaming hub <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Skill editor &amp; sandbox</h3>
+        <div class="commit add"><span class="hash">ace7cdc8e</span><span class="msg">Skill inspector sections, effect and VFX windows, area and effect tooltips</span></div>
+        <div class="commit add"><span class="hash">cfdad8370</span><span class="msg">Skill editor: move effects and VFX across phases, show only fields that apply</span></div>
+        <div class="commit add"><span class="hash">1528e86ea</span><span class="msg">Skill editor: Scene view handles, kind-coloured effect cards, status dropdown, Preview in Sandbox</span></div>
+        <div class="commit add"><span class="hash">dce3395ad</span><span class="msg">Skill Sandbox animator playback, caster picker and timeline bar</span></div>
+        <div class="commit add"><span class="hash">8577544e9</span><span class="msg">Skill Sandbox player avatar, playback end and VFX play-out</span></div>
+        <div class="commit add"><span class="hash">44ea46a64</span><span class="msg">Export Skills refuses any skill SkillRuleProblems finds, and logs every problem</span></div>
+        <div class="commit add"><span class="hash">8309069e0</span><span class="msg">A skill with no icon shows MissingIcon on its tree card and its bar slot</span></div>
+      </div>
+      <div class="cat">
+        <h3>Skill gameplay &amp; VFX</h3>
+        <div class="commit add"><span class="hash">a8c4a2a53</span><span class="msg">Cast on the upper body while walking, Cast and Channel inspector boxes</span></div>
+        <div class="commit add"><span class="hash">11751d1d7</span><span class="msg">Hold skills held by the key, or by the click that confirms an armed skill's aim</span></div>
+        <div class="commit add"><span class="hash">e1af81704</span><span class="msg">Skill indicator looks: parts switch on or off, highlight in the inspector, soonest area on top</span></div>
+        <div class="commit add"><span class="hash">d0ec5091d</span><span class="msg">Combat VFX on bones, following rotation, per zone and per status</span></div>
+        <div class="commit add"><span class="hash">dbf59c50b</span><span class="msg">Test skill VFX and assets: Domain Expansion, Lava Floor, Halo, Kamehameha, Channel Hold</span></div>
+        <div class="commit add"><span class="hash">c1308dd</span><span class="msg">SkillRuleProblems: the skill rules in Common, shared by the server and the editor <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">07b901d</span><span class="msg">Status pushes reach every viewer of the body, and join data carries statuses <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">e8e6a42</span><span class="msg">Skill zone bound to its phase: a let-go channel ends its zone <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Avatar &amp; costume</h3>
+        <div class="commit add"><span class="hash">b0153edfc</span><span class="msg">Avatar: import the DRX avatar, add KoA avatar v2 and the parts panel</span></div>
+        <div class="commit add"><span class="hash">7cbabff23</span><span class="msg">Art: add the Ida Faber packs, refresh their materials, and update the magic-onion submodule</span></div>
+        <div class="commit add"><span class="hash">bbc1a572b</span><span class="msg">Avatar: class bodies, upper-body attacks, and Preta and zombie girl monsters</span></div>
+        <div class="commit add"><span class="hash">46a453dae</span><span class="msg">Avatar: parts panel swaps the DRX base</span></div>
+        <div class="commit add"><span class="hash">653b8b238</span><span class="msg">Avatar: native Ida backend under KingOfAshes/Avatar/Ida</span></div>
+        <div class="commit add"><span class="hash">f8f1e67c4</span><span class="msg">Implement avatar costume presenter lifecycle</span></div>
+        <div class="commit add"><span class="hash">9de314936</span><span class="msg">Wire avatar costume button into the gameplay HUD</span></div>
+        <div class="commit add"><span class="hash">6fc4432d7</span><span class="msg">Add the avatar costume panel</span></div>
+        <div class="commit add"><span class="hash">874cf93</span><span class="msg">Add avatar costume change to the map hubs <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Localization</h3>
+        <div class="commit add"><span class="hash">d38f781bc</span><span class="msg">Localization: LocalizationManager on GameManager, static LocalizedText, texts as data</span></div>
+        <div class="commit add"><span class="hash">d299d26de</span><span class="msg">Add Thai Text Care and the Mitr font for Thai text</span></div>
+        <div class="commit add"><span class="hash">4e43c1ede</span><span class="msg">Add a localization test window</span></div>
+        <div class="commit add"><span class="hash">9dedf9b0d</span><span class="msg">Add a kingdom test text reading the global variables</span></div>
+      </div>
+      <div class="cat">
+        <h3>Dev tooling / tests</h3>
+        <div class="commit add"><span class="hash">756bee0bb</span><span class="msg">console command</span></div>
+        <div class="commit add"><span class="hash">a207243</span><span class="msg">[Test] PlayerEntityCache.HoldsRank: own rank, other rank, other kingdom, no kingdom <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">0305185</span><span class="msg">Assert the costume save reaches the api <span class="note">· MO</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIX -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill fix">[fix]</span>
+      <span class="desc">Bugfixes</span>
+      <span class="cnt">37 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Kingdom</h3>
+        <div class="commit"><span class="hash">8b109ac86</span><span class="msg">Kingdom: stop the demote at rank-4</span></div>
+        <div class="commit"><span class="hash">bc7af9f0b</span><span class="msg">Kingdom: review fixes</span></div>
+        <div class="commit"><span class="hash">6f1b00cda</span><span class="msg">Kingdom: review fixes - fake texts in tests, console commands, HUD label</span></div>
+        <div class="commit"><span class="hash">e3aa70bda</span><span class="msg">Kingdom: review fixes for the window, the reads and the play-mode tests</span></div>
+        <div class="commit"><span class="hash">3136b82ef</span><span class="msg">Kingdom: review fixes - hub guard, receiver log, localization load</span></div>
+        <div class="commit"><span class="hash">17b039df1</span><span class="msg">kingdom.recruitment accepts only an exact mode name</span></div>
+        <div class="commit"><span class="hash">273480161</span><span class="msg">Kingdom permissions: list CommissionManagement</span></div>
+        <div class="commit"><span class="hash">3f4711a31</span><span class="msg">KingdomWriter: only a precondition refusal of the visitor key is a visitor grant refusal</span></div>
+        <div class="commit"><span class="hash">2b1dfa6d7</span><span class="msg">Kingdom commission review fixes</span></div>
+        <div class="commit"><span class="hash">94222ce43</span><span class="msg">kingdom commission: local review fixes</span></div>
+        <div class="commit"><span class="hash">f0f14753c</span><span class="msg">Commission windows in the UI snapshot use cases; magic-onion pointer</span></div>
+        <div class="commit"><span class="hash">c11622a</span><span class="msg">Kingdom: review fixes - separate online push, stale membership, notifier cleanup <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Tests</h3>
+        <div class="commit"><span class="hash">1e3312b6e</span><span class="msg">KingdomJoinRefreshTests: create the king's kingdom through the writer, not the console</span></div>
+        <div class="commit"><span class="hash">5ec6fb6bb</span><span class="msg">Play mode tests: input reaches an unfocused Editor; world tests keep the composition root</span></div>
+        <div class="commit"><span class="hash">7673c8f99</span><span class="msg">InventoryWindowTestFixture: give the kingdom panel its manage section</span></div>
+        <div class="commit"><span class="hash">8771ab472</span><span class="msg">KingdomJoinRefreshTests: a rank-4 joiner promotes to rank-3 and demotes back</span></div>
+        <div class="commit"><span class="hash">6d2ba9ae5</span><span class="msg">BuildValidationTests puts back the Addressable scene entries it drops</span></div>
+        <div class="commit"><span class="hash">b3c4e72</span><span class="msg">commission test: use rank-4 member edge after rank-5 removal <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">6f7aa4e</span><span class="msg">PlayerEntityCache.HoldsRank test reads the rank-4 edge the fixture builds <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">e84b9c1</span><span class="msg">Kingdom tests build rank-4 members, not rank-5 <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Avatar &amp; costume</h3>
+        <div class="commit"><span class="hash">a0b40a67d</span><span class="msg">Fix avatar loading races and owner-driven lifecycle</span></div>
+        <div class="commit"><span class="hash">14b28e9fe</span><span class="msg">avatar override remap keeps a listed clip's own choice</span></div>
+        <div class="commit"><span class="hash">23d03b5d2</span><span class="msg">aniamtor override controller not override all layer</span></div>
+        <div class="commit"><span class="hash">0f3705c2d</span><span class="msg">AvatarTest: leave the shown avatar to the scene unload</span></div>
+        <div class="commit"><span class="hash">6e8adeb2f</span><span class="msg">Fix costume review findings</span></div>
+        <div class="commit"><span class="hash">1cf11f943</span><span class="msg">Keep a playing clip when the avatar test language changes</span></div>
+      </div>
+      <div class="cat">
+        <h3>Skill / VFX</h3>
+        <div class="commit"><span class="hash">0a1975046</span><span class="msg">Hit VFX skipped on fast hits: a burst-only effect ends at its last burst</span></div>
+        <div class="commit"><span class="hash">b344f1e64</span><span class="msg">Skill editor windows: align the ? button with the tabs</span></div>
+        <div class="commit"><span class="hash">79d2d74</span><span class="msg">SkillTimeline: an instant channel skips an empty effect slot <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Localization / notify</h3>
+        <div class="commit"><span class="hash">96d06032e</span><span class="msg">Fix review findings on the localization move</span></div>
+        <div class="commit"><span class="hash">806f6bf07</span><span class="msg">Reset localization state on play mode entry</span></div>
+        <div class="commit"><span class="hash">6bf84195a</span><span class="msg">Notify: review fixes and server push test commands</span></div>
+      </div>
+      <div class="cat">
+        <h3>Dream Runner X</h3>
+        <div class="commit"><span class="hash">db18e54de</span><span class="msg">fading out from running program <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">beaa99a50</span><span class="msg">debug console : replace DOTween log arrow (U+25BA) with '&gt;' in log text to stop missing-glyph warning <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">b0a728cfa</span><span class="msg">debug console : replace emoji with '?' in log text to stop missing-glyph warning <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">bbe8b2991</span><span class="msg">leader board ui avatar get cutoff <span class="note">· DRX</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Docs</h3>
+        <div class="commit"><span class="hash">46899683f</span><span class="msg">AGENTS: a list filled from data shows an empty-state text when it holds no item</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill mod">[mod]</span>
+      <span class="desc">Changes &amp; tuning</span>
+      <span class="cnt">90 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Avatar restructure</h3>
+        <div class="commit"><span class="hash">5df721e6d</span><span class="msg">Avatar: merge the DRX library into Varisoft.KingOfAshes as Kor, keep DRX as removable art</span></div>
+        <div class="commit"><span class="hash">2ee866f99</span><span class="msg">Avatar: rename kor to koa, add KoaAnimController for KOA bodies</span></div>
+        <div class="commit"><span class="hash">aed512d02</span><span class="msg">Avatar: move Avatar/Script into Scripts/Varisoft.KingOfAshes/Avatar</span></div>
+        <div class="commit"><span class="hash">acf4ab183</span><span class="msg">Avatar: KOA bases run KoaAnimController through per-base overrides</span></div>
+        <div class="commit"><span class="hash">5bcfa9dac</span><span class="msg">Avatar: KOA animation and art live under Avatar/Koa</span></div>
+        <div class="commit"><span class="hash">181d7dec2</span><span class="msg">update koa anim controller</span></div>
+        <div class="commit"><span class="hash">d9b1c75d8</span><span class="msg">Avatar: KOA code into Avatar/Koa, to the unity coding standards</span></div>
+        <div class="commit"><span class="hash">f10302ab9</span><span class="msg">Share the player animator with monster avatar overrides</span></div>
+        <div class="commit"><span class="hash">6f1d5dfe1</span><span class="msg">Avatar: DRX becomes a self-contained backend under KingOfAshes/Avatar/DRX</span></div>
+        <div class="commit"><span class="hash">033d1d960</span><span class="msg">Avatar: standalone graphic controller and removable body backends</span></div>
+        <div class="commit"><span class="hash">65eb7f085</span><span class="msg">Avatar: move game-owned animation and monsters out of DRX and Ida</span></div>
+        <div class="commit"><span class="hash">969f08e9e</span><span class="msg">DRX: Ida base animator controllers, remove test_run and npc0002 art</span></div>
+        <div class="commit"><span class="hash">0fab40ed1</span><span class="msg">Avatar: every player wears a DRX body, Ida avatars by default</span></div>
+        <div class="commit"><span class="hash">38f784714</span><span class="msg">Avatar: convert IdaFaber Boy avatars to DRX</span></div>
+        <div class="commit"><span class="hash">c3d5e5e5b</span><span class="msg">Avatar: convert IdaFaber avatars to DRX characters with costumes</span></div>
+        <div class="commit"><span class="hash">ab751604d</span><span class="msg">Make costumes base-aware and retire the parts console command</span></div>
+        <div class="commit"><span class="hash">9ef7aefe1</span><span class="msg">Name the costume wearer field in camelCase</span></div>
+        <div class="commit"><span class="hash">49a15f339</span><span class="msg">Move monster and terrain assets into KingOfAshes, drop unused packs</span></div>
+        <div class="commit"><span class="hash">0d95c85</span><span class="msg">Send the costume as a game state field group on the lane <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">91dc8f1</span><span class="msg">Carry the costume's base id <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Skill editor, sandbox &amp; rules</h3>
+        <div class="commit"><span class="hash">b3f94eb45</span><span class="msg">Skill editor: phase colours, window banners, faster sandbox, single play button</span></div>
+        <div class="commit"><span class="hash">c27ba0df5</span><span class="msg">Skill guides: what Channel and Release are for</span></div>
+        <div class="commit"><span class="hash">816c28684</span><span class="msg">Skill sandbox: clean up on a scene close, no hard-coded asset folders</span></div>
+        <div class="commit"><span class="hash">31e8515d5</span><span class="msg">Skill sandbox: game indicator looks, dummies tested where they stand</span></div>
+        <div class="commit"><span class="hash">bce994815</span><span class="msg">Skill editor windows: effect and VFX cards, reorder, plain wording, Sandbox VFX</span></div>
+        <div class="commit"><span class="hash">f45d83bbe</span><span class="msg">Sandbox scene: ground scaled 5x, HUD overrides as saved in the Editor</span></div>
+        <div class="commit"><span class="hash">02d3c3b5c</span><span class="msg">Move the skill assets into Assets/KingOfAshes/Skill, one folder per asset type</span></div>
+        <div class="commit"><span class="hash">30d438a07</span><span class="msg">Skill sandbox: one 1/60 s tick for the run, the prediction and Step/Back</span></div>
+        <div class="commit"><span class="hash">052206757</span><span class="msg">Status rules before Play and export, shipped statuses restored, test skills as Sandbox samples</span></div>
+        <div class="commit"><span class="hash">6c341c088</span><span class="msg">Skill comments state the guarantee only, DestroyInAnyMode, LavaZone fills its area</span></div>
+        <div class="commit"><span class="hash">8c00ec1</span><span class="msg">SkillRuleProblems: a zone shorter than one tick is no problem <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">653997f</span><span class="msg">StatusRuleProblems shared by StatusReader, Export Statuses and the Sandbox; re-export <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">e98fef7</span><span class="msg">Export Skill.json and Status.json: test skills, zone VFX skills, bound zones <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom</h3>
+        <div class="commit"><span class="hash">195f77357</span><span class="msg">Kingdom: promote and demote commands take a character name or id</span></div>
+        <div class="commit"><span class="hash">a2e34bbb5</span><span class="msg">Kingdom: one read after an own action; a rank change reads the members alone</span></div>
+        <div class="commit"><span class="hash">5c3ca9f98</span><span class="msg">Kingdom: split the window controller into one section controller per part</span></div>
+        <div class="commit"><span class="hash">9c011323b</span><span class="msg">enable kingdom button</span></div>
+        <div class="commit"><span class="hash">2db2a3a96</span><span class="msg">Kingdom: refuse deleting a kingdom with a member left</span></div>
+        <div class="commit"><span class="hash">0d462cefe</span><span class="msg">Kingdom: move the confirms into KingdomConfirmGate, and tell the player of a stale Yes</span></div>
+        <div class="commit"><span class="hash">34fd33e1e</span><span class="msg">Kingdom: Visitor settings toggles wait for the api; kept rank-5 reads Resident</span></div>
+        <div class="commit"><span class="hash">7a13885a1</span><span class="msg">World: a full kingdom map falls back with a popup instead of leaving the world</span></div>
+        <div class="commit"><span class="hash">0ca8bb8</span><span class="msg">Kingdom map: cap members and visitors apart under a 200 total <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">6a23943</span><span class="msg">KingdomMapHub: clash start is not available yet; leave and kick integration tests <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">ae1e4f1</span><span class="msg">Kingdom: shorter comments on the change push and the map hub <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">592ef60</span><span class="msg">KingdomMapHub: tidy comments, drop repeated thrown-send tests <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Localization</h3>
+        <div class="commit"><span class="hash">8a9477d94</span><span class="msg">Move localization onto the Unity Localization package</span></div>
+        <div class="commit"><span class="hash">84c0381d6</span><span class="msg">Use smart strings with named placeholders and add global text variables</span></div>
+        <div class="commit"><span class="hash">0ebcb5be3</span><span class="msg">Localize every player UI screen</span></div>
+        <div class="commit"><span class="hash">5fc0231c1</span><span class="msg">Localization: load the text data from Addressables, in its own bundle</span></div>
+      </div>
+      <div class="cat">
+        <h3>Project settings / hygiene</h3>
+        <div class="commit"><span class="hash">7b5d3d9dd</span><span class="msg">update project setting</span></div>
+        <div class="commit"><span class="hash">5ab024cba</span><span class="msg">Texture import settings: Unity's Android and iOS platform entries</span></div>
+        <div class="commit"><span class="hash">ed6e92464</span><span class="msg">Kingdom, Notify: forget tasks through ForgetWithExceptionLog</span></div>
+        <div class="commit"><span class="hash">0757d3c</span><span class="msg">Entities: follow develop's nullable UpdatedEntity ids <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">e0da6b2</span><span class="msg">Entities: follow non-nullable UpdatedEntity ids, and update live-service-lib-dotnet <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Dream Runner X</h3>
+        <div class="commit"><span class="hash">a350e90d5</span><span class="msg">jump state : skip falling transition on non-positive velocity while in Fly skill state <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">fc0dcc18d</span><span class="msg">move stalled method to jump <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">fc71ab65d</span><span class="msg">revert skill state fly <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">13c005e48</span><span class="msg">disable rank info when in battle royal <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">6835d548d</span><span class="msg">revert notify manager <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">4adbba611</span><span class="msg">add empty page <span class="note">· DRX</span></span></div>
+        <div class="commit"><span class="hash">d9c00a319</span><span class="msg">update all map occlusion <span class="note">· DRX</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Routine bumps <span class="note">(not itemized)</span></h3>
+        <div class="commit"><span class="hash">submod</span><span class="msg">submodule / magic-onion pointer ×26</span></div>
+        <div class="commit"><span class="hash">version</span><span class="msg">application version ×2</span></div>
+        <div class="commit"><span class="hash">l10n</span><span class="msg">localization ×1 <span class="note">· DRX</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REM -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill rem">[rem]</span>
+      <span class="desc">Removed</span>
+      <span class="cnt">12 commits</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Bag equip slot</h3>
+        <div class="commit"><span class="hash">a50cd76b1</span><span class="msg">Bag: drop the removed bag equip slot, and update MagicOnion submodule</span></div>
+        <div class="commit"><span class="hash">747f7f922</span><span class="msg">Bag: drop the commented-out bag equip slot, and update MagicOnion submodule</span></div>
+        <div class="commit"><span class="hash">2e98206</span><span class="msg">Stat: drop the removed bag equip slot <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">ede58f3</span><span class="msg">Stat: drop the commented-out bag equip slot <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">513a7f3</span><span class="msg">Stat: comment out the removed bag equip slot <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Avatar / asset cleanup</h3>
+        <div class="commit"><span class="hash">ce330f929</span><span class="msg">Remove unused monster bodies and their assets</span></div>
+        <div class="commit"><span class="hash">be42d59f7</span><span class="msg">Avatar: trim Avatar/DRX to what cha7001-cha7006 reference</span></div>
+        <div class="commit"><span class="hash">395ff86c8</span><span class="msg">Avatar: remove the Ida backend</span></div>
+        <div class="commit"><span class="hash">04fb7f1d0</span><span class="msg">Assets: remove unused IdaFaber assets</span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom</h3>
+        <div class="commit"><span class="hash">2b80bfeb7</span><span class="msg">Kingdom: drop the client-only delete guard</span></div>
+        <div class="commit"><span class="hash">c4721f6a9</span><span class="msg">Kingdom: remove the clash start from the window and the console</span></div>
+        <div class="commit"><span class="hash">b4e7d42</span><span class="msg">KingdomMapHub: remove the clash start <span class="note">· MO</span></span></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="skyline" aria-hidden="true"></div>
+
+  <footer>
+    King Of Ashes &amp; Dream Runner X · Generated commit report · October 2026 · nattapat.s
+  </footer>
+
+</div>
+
+<button class="to-top" aria-label="Back to top">&uarr;</button>
+
+<script src="../assets/js/stars.js"></script>
+<script src="../assets/js/clouds.js"></script>
+<script src="../assets/js/aurora.js"></script>
+<script src="../assets/js/comet.js"></script>
+<script src="../assets/js/city.js"></script>
+<script src="../assets/js/to-top.js"></script>
+<script src="../assets/js/tabs.js"></script>
+<script src="../assets/js/lang-switch.js"></script>
+</body>
+</html>
