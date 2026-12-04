@@ -1,0 +1,60 @@
+/* Project dropdown in the home page hero. Home page only.
+   Cards carry data-project (space-separated ids, e.g. "koa drx" for a month
+   that covered both); project-select.js hides the ones that don't match. */
+.project-select {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.project-select label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
+  background-color: var(--chip);
+  /* caret drawn as an inline SVG so no extra asset is needed */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d2b8ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: 7px 36px 7px 12px;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.project-select select:hover {
+  box-shadow: 0 0 0 3px rgba(163, 113, 247, .18);
+}
+
+.project-select select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(163, 113, 247, .35);
+}
+
+.project-select option {
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* Filtered-out cards, and a section left with no card at all. */
+.card.project-hidden,
+.section-title.project-hidden,
+.grid.project-hidden {
+  display: none;
+}

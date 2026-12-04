@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Summary — November 2026 · nattapat.s</title>
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/backdrop.css">
+<link rel="stylesheet" href="../assets/css/stars.css">
+<link rel="stylesheet" href="../assets/css/clouds.css">
+<link rel="stylesheet" href="../assets/css/aurora.css">
+<link rel="stylesheet" href="../assets/css/comet.css">
+<link rel="stylesheet" href="../assets/css/city.css">
+<link rel="stylesheet" href="../assets/css/back-link.css">
+<link rel="stylesheet" href="../assets/css/to-top.css">
+<link rel="stylesheet" href="../assets/css/tabs.css">
+<link rel="stylesheet" href="../assets/css/lang-switch.css">
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2a313c;
+    --text:#e6edf3; --muted:#9aa7b4; --chip:#0d1117;
+    --add:#3fb950; --add-bg:rgba(63,185,80,.12);
+    --fix:#f0883e; --fix-bg:rgba(240,136,62,.12);
+    --mod:#58a6ff; --mod-bg:rgba(88,166,255,.12);
+    --rem:#8b949e; --rem-bg:rgba(139,148,158,.12);
+    --accent:#a371f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5;
+    padding:24px 16px; -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  .hero{
+    background:linear-gradient(135deg,#1a2233 0%,#241a33 100%);
+    border:1px solid var(--border); border-radius:18px;
+    padding:32px 30px; margin-bottom:24px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; top:-40px; right:-40px; width:180px; height:180px;
+    background:radial-gradient(circle,var(--accent) 0%,transparent 70%); opacity:.22;
+  }
+  .hero h1{font-size:1.9rem; font-weight:700; letter-spacing:-.02em}
+  .hero .sub{color:var(--muted); margin-top:6px; font-size:.95rem}
+  .badge{
+    display:inline-block; margin-top:14px; padding:5px 12px; border-radius:999px;
+    background:rgba(163,113,247,.15); color:#d2b8ff; border:1px solid rgba(163,113,247,.35);
+    font-size:.8rem; font-weight:600;
+  }
+
+  /* Stat row */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:28px}
+  .stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:18px 16px; text-align:center; transition:transform .15s ease,border-color .15s;
+  }
+  .stat:hover{transform:translateY(-3px)}
+  .stat .n{font-size:2rem; font-weight:800; line-height:1}
+  .stat .l{font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:6px}
+  .stat.add{border-top:3px solid var(--add)} .stat.add .n{color:var(--add)}
+  .stat.fix{border-top:3px solid var(--fix)} .stat.fix .n{color:var(--fix)}
+  .stat.mod{border-top:3px solid var(--mod)} .stat.mod .n{color:var(--mod)}
+  .stat.rem{border-top:3px solid var(--rem)} .stat.rem .n{color:var(--rem)}
+
+  /* Tag section */
+  .tag-sec{margin-bottom:30px}
+  .tag-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    padding-bottom:10px; border-bottom:1px solid var(--border);
+  }
+  .tag-pill{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.85rem; font-weight:700; padding:4px 12px; border-radius:8px;
+  }
+  .tag-pill.add{background:var(--add-bg); color:var(--add)}
+  .tag-pill.fix{background:var(--fix-bg); color:var(--fix)}
+  .tag-pill.mod{background:var(--mod-bg); color:var(--mod)}
+  .tag-pill.rem{background:var(--rem-bg); color:var(--rem)}
+  .tag-head .desc{color:var(--text); font-weight:600; font-size:1rem}
+  .tag-head .cnt{color:var(--muted); font-size:.85rem; margin-left:auto}
+
+  /* Category cards grid */
+  .cats{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px}
+  .cat{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:16px 18px; transition:border-color .15s;
+  }
+  .cat:hover{border-color:#3d4551}
+  .cat h3{
+    font-size:.82rem; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); margin-bottom:12px; font-weight:700;
+  }
+  .commit{display:flex; gap:10px; align-items:baseline; padding:4px 0}
+  .commit + .commit{border-top:1px dashed rgba(255,255,255,.05)}
+  .hash{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.74rem; color:#7ee787; background:var(--chip);
+    border:1px solid var(--border); padding:2px 7px; border-radius:6px;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .add .hash{color:#7ee787}
+  .msg{font-size:.9rem; color:#c9d4de}
+
+  .note{color:var(--muted); font-size:.85rem; font-style:italic}
+
+  footer{
+    text-align:center; color:var(--muted); font-size:.8rem;
+    margin-top:10px; padding-top:18px; border-top:1px solid var(--border);
+  }
+
+  @media(max-width:560px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="clouds"></div>
+  <div class="stars"></div>
+</div>
+
+<div class="comets" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <a class="back-link" href="../index.html">&larr; All reports</a>
+
+  <header class="hero">
+    <h1>Commit Summary — November 2026</h1>
+    <div class="sub">King Of Ashes · Unity Client + Magic-Onion &nbsp;·&nbsp; nattapat.s &nbsp;·&nbsp; 2026-11-02 → 2026-11-30</div>
+    <span class="badge">Releases King Of Ashes v0.0.6 → v0.0.13</span>
+  </header>
+
+  <section class="stats">
+    <div class="stat add"><div class="n">81</div><div class="l">Added</div></div>
+    <div class="stat fix"><div class="n">57</div><div class="l">Fixed</div></div>
+    <div class="stat mod"><div class="n">78</div><div class="l">Modified</div></div>
+    <div class="stat rem"><div class="n">0</div><div class="l">Removed</div></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="details" type="button">Details</button>
+    <button class="tab" data-tab="summary" type="button">Summary</button>
+  </div>
+
+  <div class="tab-panel" data-panel="summary">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="th" type="button">TH</button>
+    </div>
+
+    <div class="summary-note active" data-lang-content="en">
+      <span class="label">Note</span>
+      <ul>
+        <li>Two themes split the month evenly, 51 commits each: the quest system (2026-11-02 → 2026-11-19) and the kingdom invasion with its barracks and facility war (2026-11-11 → 2026-11-30). 141 commits land in the Unity client (57 of them magic-onion pointer bumps) and 75 in the magic-onion realtime server.</li>
+        <li>Headline new features: the kingdom invasion battle (waves, a minute-30 boss, castle and crystal objectives, march path, dynamic nav mesh) with a Wave Editor, Barrack soldier deploy, facility war damage and repair, the quest system (hub, window, choice, tracking, map markers, travel-point visits, progress store), player basic attack as a skill with skill cast cancel, monsters and soldiers casting skills, the kingdom chat tab and announcements, combat relation and PvP.</li>
+        <li><code>[add]</code> — 81 commits (43 <code>[Add]</code>, 9 <code>[feat]</code>, 29 untagged sorted by content):
+          <ul>
+            <li>Kingdom invasion battle — 11: battle with waves, a boss at minute 30, castle and crystal objectives, march and siege, a per-minute enemy buff, win and lose; wave presets with a random entrance per monster; march path and wave times; dynamic nav mesh where buildings block enemies; invasion data loader; invaders break blocking walls; client <code>InvasionStore</code> with an invasion HUD block and console; a destroyed objective falls over; <code>cheat.kingdom.ticket.reset</code>.</li>
+            <li>Invasion HUD, wave editor &amp; HUD readout — 4: HUD redesign with objective HP bars, wave and boss banners and an end countdown; Wave Editor exporting <code>KingdomInvasion.json</code> presets; editor timeline with a spawn heatmap and HP to clear; the player's map position on the gameplay HUD.</li>
+            <li>Barrack &amp; soldiers — 4: combat bodies and Barrack soldier deploy, group reorder, invaders and enemy count; client soldier view, Deploy window, group orders and a Start Invasion button.</li>
+            <li>Kingdom facilities &amp; build — 6: facility service state with gathering facilities and Barracks as war objectives; destroyed facilities stay down with a log pile and damage smoke; repair at the Sign with partial payment; build bar repair, top view pan, batch move, attack arrows; players walk around built facilities and through gates.</li>
+            <li>Skills &amp; basic attack — 8: player basic attack as a skill (per class from <code>ClassAttack.json</code>, HUD attack slot); per-skill Move, Hit, Recast cancel of the Cast phase; monsters cast skills from a basic attack and an ordered skill list; soldiers cast skills; a hit cancels monster and soldier casts.</li>
+            <li>Quest hub, window &amp; choice — 8: realtime quest core and gaming hub quest calls; client quest store and console commands; quest window with All and Completed tabs, step detail, abandon and a Finish button; choice table, gate and choose call; quest data loaded through a loader per data set.</li>
+            <li>Kingdom quests — 5: kingdom quest module with auto-start on join; auto-advance, hand in and finish gate; kingdom quests in the quest window with tracker click and Go to map; push reader with tests.</li>
+            <li>Quest tracking &amp; objectives — 7: tracker, world markers and direction arrow; quest marker files and marker read; step conditions named from the text table; objective counts, including whole-history conditions.</li>
+            <li>Quest markers, arrive &amp; area start — 6: a step 0 map marker starts its quest; a step's travel marker finishes or advances it; visited travel points count and show as reached; markers the step does not ask for are not drawn.</li>
+            <li>Quest visits &amp; progress store — 6: only magic-onion picks an advance's next step; travel visits saved in the quest state; visit counters per travel point; a reached middle step moves on by itself; quest progress store in the character game state.</li>
+            <li>Kingdom chat &amp; announcements — 7: kingdom chat tab with <code>[World]</code> / <code>[Kingdom]</code> line tags; chat sent before a join hidden; kingdom events as announcements; announcement setting change push; notice board console commands; api rejection messages show their own text.</li>
+            <li>Combat relation, PvP &amp; monster AI — 6: who may attack whom, set in <code>FactionRelation.json</code>; PvP damage with a grudge to fight back; client combat relation store and console; monster separation; monster damage target switch.</li>
+            <li>Kill credit &amp; loot — 3: every character with 10% of a monster's hit points gets its exp; resource gains pushed and shown in the HUD "Obtained" list.</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> — 57 commits (7 untagged), top categories:
+          <ul>
+            <li>Invasion — 13: march path waits for the cut nav mesh; sweep reads a published held start; review rounds (no <code>BossDied</code> after the end, report stop, time-out, enrage ends a coreless battle, soldiers skip barriers); objective bar text size and wave editor HP chips.</li>
+            <li>Barrack, facilities &amp; build — 10: repaired walls block and fallen walls stay open after a battle; box repair billing; build button follows the invasion; Deploy window localized refusals; facility panel reads holdings on open and every 3 seconds; upgrade countdown freezes during a war; Barrack refuses a non-finite target.</li>
+            <li>Quest — 10: quest review fixes (load order, tracking save, owner finish judges, step judge, hand-in retry); a visit already kept is not saved again after a restart; client advance waits for travel points; quest0001 point b raised above the ground.</li>
+            <li>Kingdom chat, announcements &amp; input — 10: input fields show and send plain text; kingdom join times kept over a menu map change; rejoin cooldown message; kingdom reads return to the main thread; rejection rule keys and chat panel layout.</li>
+            <li>Skills &amp; attack slot — 7: skill casts animate in a build; attack slot no longer throws after a map change or hides under the HP heart; monster cast stops on death; silence vs basic attack; soldier cast end reaches viewers.</li>
+            <li>Tests &amp; loot — 5: integration tests on magic-onion's own port 5300, test races, HUD and inventory test fixes.</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> — 78 commits (59 of them routine bumps, 11 untagged), top categories:
+          <ul>
+            <li>Quest &amp; map markers — 9: the map side owns the marker table and the map hub serves marker reads; quest choices come from a server provider hook instead of a choice file; one shared <code>QuestStep</code> lookup; map0001 quest markers; Quest button shown above Skill.</li>
+            <li>Invasion &amp; combat tuning — 5: invasion lost when the Castle and every Crystal fall; retuned invasion preset; see-through march path with arrows; a hit kingdom member is Neutral to PvP players so they can fight back.</li>
+            <li>Skills — 2: skills placed only at the caster no longer cancel on walk.</li>
+            <li>Kingdom window &amp; misc — 3: ChatAnnounce permission row removed from the kingdom window, coordinate readout note, benchmark join with a <code>CharacterStatInput</code>.</li>
+          </ul>
+        </li>
+        <li><code>[rem]</code> — 0 commits.</li>
+        <li>Releases King Of Ashes v0.0.6 → v0.0.13.</li>
+      </ul>
+    </div>
+
+    <div class="summary-note" data-lang-content="th">
+      <span class="label">Note</span>
+      <ul>
+        <li>เดือนนี้แบ่งเป็นสองธีมเท่ากัน ธีมละ 51 commits: ระบบ quest (2026-11-02 → 2026-11-19) และ kingdom invasion พร้อม barrack และสงครามของ facility (2026-11-11 → 2026-11-30) โดยมี 141 commits อยู่ใน Unity client (ในจำนวนนี้ 57 รายการเป็นการ bump pointer ของ magic-onion) และ 75 commits อยู่ใน magic-onion realtime server</li>
+        <li>ฟีเจอร์ใหม่ที่เด่น: การต่อสู้ kingdom invasion (wave, boss นาทีที่ 30, objective castle และ crystal, march path, dynamic nav mesh) พร้อม Wave Editor, การส่งทหารจาก Barrack, ความเสียหายและการซ่อม facility จากสงคราม, ระบบ quest (hub, หน้าต่าง, choice, tracking, map marker, การเยือนจุด travel, progress store), basic attack ของผู้เล่นเป็น skill พร้อมการยกเลิกการร่าย skill, monster และทหารร่าย skill ได้, แท็บ kingdom chat และประกาศ, combat relation และ PvP</li>
+        <li><code>[add]</code> — 81 commits (<code>[Add]</code> 43, <code>[feat]</code> 9, ไม่มี tag 29 จัดตามเนื้อหา):
+          <ul>
+            <li>Kingdom invasion battle — 11: การต่อสู้แบบ wave, boss ที่นาทีที่ 30, objective castle และ crystal, การเดินทัพและล้อมโจมตี, buff ศัตรูทุกนาที, ชนะและแพ้; wave preset พร้อมทางเข้าแบบสุ่มต่อ monster; march path และเวลาของ wave; dynamic nav mesh ที่อาคารขวางศัตรู; invasion data loader; ผู้บุกทำลายกำแพงที่ขวางทาง; <code>InvasionStore</code> ฝั่ง client พร้อมบล็อก invasion บน HUD และ console; objective ที่ถูกทำลายล้มลง; <code>cheat.kingdom.ticket.reset</code></li>
+            <li>Invasion HUD, wave editor &amp; HUD readout — 4: ออกแบบ HUD ใหม่พร้อมแถบ HP ของ objective, banner ของ wave และ boss และการนับถอยหลังตอนจบ; Wave Editor ที่ export preset <code>KingdomInvasion.json</code>; timeline ใน editor พร้อม heatmap จุดเกิดและ HP ที่ต้องเคลียร์; ตำแหน่งบนแผนที่ของผู้เล่นบน gameplay HUD</li>
+            <li>Barrack &amp; soldiers — 4: combat body และการส่งทหารจาก Barrack, จัดลำดับกลุ่ม, ผู้บุกและจำนวนศัตรู; มุมมองทหารฝั่ง client, หน้าต่าง Deploy, คำสั่งกลุ่ม และปุ่ม Start Invasion</li>
+            <li>Kingdom facilities &amp; build — 6: สถานะการให้บริการของ facility โดย facility เก็บทรัพยากรและ Barracks เป็น objective ของสงคราม; facility ที่ถูกทำลายยังคงพังพร้อมกองไม้และควันความเสียหาย; ซ่อมที่ป้าย Sign แบบจ่ายบางส่วนได้; ซ่อมจาก build bar, เลื่อนมุมมองด้านบน, ย้ายหลายชิ้นพร้อมกัน, ลูกศรโจมตี; ผู้เล่นเดินอ้อม facility ที่สร้างและผ่านประตูได้</li>
+            <li>Skills &amp; basic attack — 8: basic attack ของผู้เล่นเป็น skill (ตาม class จาก <code>ClassAttack.json</code>, ช่อง attack บน HUD); ยกเลิก Cast phase ด้วย Move, Hit, Recast แยกตาม skill; monster ร่าย skill จาก basic attack และรายการ skill ตามลำดับ; ทหารร่าย skill ได้; การโดนตีจะยกเลิกการร่ายของ monster และทหาร</li>
+            <li>Quest hub, window &amp; choice — 8: realtime quest core และการเรียก quest ผ่าน gaming hub; quest store ฝั่ง client และ console command; หน้าต่าง quest พร้อมแท็บ All และ Completed, รายละเอียด step, การยกเลิก และปุ่ม Finish; ตาราง choice, gate และการเรียก choose; โหลดข้อมูล quest ผ่าน loader แยกตามชุดข้อมูล</li>
+            <li>Kingdom quests — 5: module kingdom quest ที่เริ่มอัตโนมัติตอน join; auto-advance, การส่ง quest และ finish gate; kingdom quest ในหน้าต่าง quest พร้อมคลิก tracker และ Go to map; push reader พร้อม test</li>
+            <li>Quest tracking &amp; objectives — 7: tracker, world marker และลูกศรบอกทิศ; ไฟล์ quest marker และการอ่าน marker; ตั้งชื่อเงื่อนไขของ step จาก text table; แสดงจำนวนของ objective รวมถึงเงื่อนไขแบบนับทั้งประวัติ</li>
+            <li>Quest markers, arrive &amp; area start — 6: map marker ของ step 0 เริ่ม quest ของมัน; travel marker ของ step จบหรือเลื่อน step นั้น; จุด travel ที่ไปแล้วนับและแสดงว่าถึงแล้ว; marker ที่ step ไม่ได้ขอจะไม่ถูกวาด</li>
+            <li>Quest visits &amp; progress store — 6: มีแค่ magic-onion ที่เลือก step ถัดไปของการ advance; บันทึกการเยือนจุด travel ใน quest state; ตัวนับการเยือนต่อจุด travel; step กลางที่ทำครบแล้วเลื่อนต่อเอง; quest progress store ใน game state ของตัวละคร</li>
+            <li>Kingdom chat &amp; announcements — 7: แท็บ kingdom chat พร้อม tag บรรทัด <code>[World]</code> / <code>[Kingdom]</code>; ซ่อนแชทที่ส่งก่อน join; event ของ kingdom แสดงเป็นประกาศ; push เมื่อเปลี่ยนการตั้งค่าประกาศ; console command ของ notice board; ข้อความ rejection จาก api แสดงข้อความของตัวเอง</li>
+            <li>Combat relation, PvP &amp; monster AI — 6: กำหนดว่าใครโจมตีใครได้ใน <code>FactionRelation.json</code>; ความเสียหาย PvP พร้อม grudge ให้ตีกลับได้; combat relation store ฝั่ง client และ console; monster ดันตัวแยกกัน; monster เปลี่ยนเป้าตามความเสียหาย</li>
+            <li>Kill credit &amp; loot — 3: ตัวละครทุกคนที่ทำความเสียหาย 10% ของ HP monster ได้ exp; push ทรัพยากรที่ได้รับและแสดงในรายการ "Obtained" บน HUD</li>
+          </ul>
+        </li>
+        <li><code>[fix]</code> — 57 commits (ไม่มี tag 7) หมวดที่มากที่สุด:
+          <ul>
+            <li>Invasion — 13: march path รอ nav mesh ที่ถูกตัด; sweep อ่าน held start ที่ publish แล้ว; แก้ตาม review หลายรอบ (ไม่มี <code>BossDied</code> หลังจบ, หยุด report, time-out, enrage จบการต่อสู้ที่ไม่มี core, ทหารข้าม barrier); ขนาดตัวอักษรบนแถบ objective และ HP chip ใน wave editor</li>
+            <li>Barrack, facilities &amp; build — 10: กำแพงที่ซ่อมแล้วขวางทางและกำแพงที่พังยังเปิดอยู่หลังการต่อสู้; การคิดเงินซ่อมแบบ box; ปุ่ม build ตามสถานะ invasion; ข้อความปฏิเสธที่ localize แล้วในหน้าต่าง Deploy; หน้าต่าง facility อ่าน holdings ตอนเปิดและทุก 3 วินาที; นับถอยหลังการ upgrade หยุดระหว่างสงคราม; Barrack ปฏิเสธเป้าหมายที่ไม่ใช่ค่า finite</li>
+            <li>Quest — 10: แก้ตาม review ของ quest (ลำดับการโหลด, บันทึก tracking, owner finish judge, step judge, retry การส่ง quest); การเยือนที่บันทึกแล้วไม่ถูกบันทึกซ้ำหลัง restart; client advance รอจุด travel; ยกจุด b ของ quest0001 ให้อยู่เหนือพื้น</li>
+            <li>Kingdom chat, announcements &amp; input — 10: input field แสดงและส่งเป็นข้อความธรรมดา; เก็บเวลา join ของ kingdom ข้ามการเปลี่ยน menu map; ข้อความ cooldown การ rejoin; การอ่านข้อมูล kingdom กลับมาที่ main thread; key ของ rejection rule และ layout ของ chat panel</li>
+            <li>Skills &amp; attack slot — 7: การร่าย skill เล่น animation ใน build; ช่อง attack ไม่ throw หลังเปลี่ยน map และไม่ถูกซ่อนใต้หัวใจ HP; การร่ายของ monster หยุดเมื่อตาย; silence กับ basic attack; การจบการร่ายของทหารถึงผู้ชม</li>
+            <li>Tests &amp; loot — 5: integration test ใช้ port ของ magic-onion เอง 5300, race ใน test, แก้ test ของ HUD และ inventory</li>
+          </ul>
+        </li>
+        <li><code>[mod]</code> — 78 commits (เป็น routine bump 59 รายการ, ไม่มี tag 11) หมวดที่มากที่สุด:
+          <ul>
+            <li>Quest &amp; map markers — 9: ฝั่ง map เป็นเจ้าของตาราง marker และ map hub ให้บริการการอ่าน marker; choice ของ quest มาจาก provider hook ฝั่ง server แทนไฟล์ choice; ค้นหา <code>QuestStep</code> ผ่านจุดเดียวที่ใช้ร่วมกัน; quest marker ของ map0001; แสดงปุ่ม Quest เหนือ Skill</li>
+            <li>Invasion &amp; combat tuning — 5: invasion แพ้เมื่อ Castle และ Crystal ทั้งหมดพัง; ปรับ invasion preset ใหม่; march path แบบโปร่งพร้อมลูกศร; สมาชิก kingdom ที่โดนตีเป็น Neutral ต่อผู้เล่น PvP เพื่อให้ตีกลับได้</li>
+            <li>Skills — 2: skill ที่วางที่ตัวผู้ร่ายเท่านั้นไม่ถูกยกเลิกเมื่อเดิน</li>
+            <li>Kingdom window &amp; misc — 3: ลบแถวสิทธิ์ ChatAnnounce ออกจากหน้าต่าง kingdom, โน้ตของ coordinate readout, benchmark join ด้วย <code>CharacterStatInput</code></li>
+          </ul>
+        </li>
+        <li><code>[rem]</code> — 0 commits</li>
+        <li>ปล่อยเวอร์ชัน King Of Ashes v0.0.6 → v0.0.13</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-panel active" data-panel="details">
+
+  <!-- ADD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill add">[add]</span>
+      <span class="desc">New features</span>
+      <span class="cnt">43 commits + 9 feat + 29 untagged</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Kingdom invasion battle</h3>
+        <div class="commit add"><span class="hash">4067942d1</span><span class="msg">kingdom invasion client : InvasionStore mirrors OnInvasionChanged and the after-join read, invasion HUD block on GameplayHud with localized texts, invasion.status / invasion.skip console, kingdom.invasion.start sends the start; king-of-ashes-magic-onion invasion battle</span></div>
+        <div class="commit add"><span class="hash">f549b3909</span><span class="msg">cheat.kingdom.ticket.reset : deletes the kingdom's ticket row through the api cheat service so the invasion ticket counts as unused</span></div>
+        <div class="commit add"><span class="hash">b34beee37</span><span class="msg">invasion dynamic nav mesh: draw the server's nav holes for a cheat watcher</span></div>
+        <div class="commit add"><span class="hash">b35346934</span><span class="msg">invasion objective destroy effect: a destroyed objective falls over, swappable per facility</span></div>
+        <div class="commit add"><span class="hash">15e11c628</span><span class="msg">invasion data loader : play mode test starts an invasion on the loaded waves, magic-onion pointer</span></div>
+        <div class="commit add"><span class="hash">3e114b0</span><span class="msg">kingdom invasion battle : waves, boss at minute 30, castle and crystal objectives, march and siege, per-minute enemy buff, win and lose, early invasion stop with the facility hit point report, OnInvasionChanged push, ReadInvasionAsync and CheatSkipInvasionAsync <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">2d3cc67</span><span class="msg">invasion wave presets : KingdomInvasionFile moves to KingOfAshes.Common with presets (objectives, entrances, waves, boss) picked by ActivePreset or random, KingdomInvasionFileCheck shared with the editor, random entrance per monster, spawn spread around the entrance, retreat to the nearest entrance <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">469d118</span><span class="msg">invasion march path, wave seconds, wave count and wave times <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">9d5f0b1</span><span class="msg">invasion dynamic nav mesh: buildings block enemies, a fallen objective reopens its ground <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">51dea84</span><span class="msg">invasion data loader : IKingdomInvasionLoader with LocalKingdomInvasionLoader, the reader checks what the loader returns and names its origin <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">eddbb49</span><span class="msg">Invaders break blocking walls, shown march path ignores walls, teleport cheat, orphaned invasion stop <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Invasion HUD, wave editor &amp; HUD readout</h3>
+        <div class="commit add"><span class="hash">a6a0a3786</span><span class="msg">invasion wave editor : KingOfAshes/Invasion/Wave Editor edits and exports magic-onion KingdomInvasion.json presets, monster and facility ids picked from master data through EditorMasterDataIDs, random entrance option</span></div>
+        <div class="commit add"><span class="hash">b5b162ea6</span><span class="msg">invasion HUD redesign, objective HP bars, wave and boss banners, end countdown</span></div>
+        <div class="commit add"><span class="hash">a74e4804c</span><span class="msg">invasion wave editor timeline with spawn heatmap and HP to clear</span></div>
+        <div class="commit add"><span class="hash">b63c0ba98</span><span class="msg">HUD coordinate readout : the player's map position shown on the gameplay HUD, chat panel moved up to make room</span></div>
+      </div>
+      <div class="cat">
+        <h3>Barrack &amp; soldiers</h3>
+        <div class="commit add"><span class="hash">f475c7251</span><span class="msg">Barrack soldier view and console deploy, hit point bar relation colour</span></div>
+        <div class="commit add"><span class="hash">00fd04a85</span><span class="msg">Deploy window, group orders, Start Invasion, enemy count on the HUD</span></div>
+        <div class="commit add"><span class="hash">775ad91</span><span class="msg">combat bodies, Barrack soldier deploy, monster and NPC relation pushes <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">a061aaa</span><span class="msg">Barrack deploy, group reorder, invasion invaders and enemy count <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom facilities &amp; build</h3>
+        <div class="commit add"><span class="hash">933cc1000</span><span class="msg">Facility service state, destroyed facilities stay down, log pile, damage smoke, repair command</span></div>
+        <div class="commit add"><span class="hash">2e1f67c57</span><span class="msg">Repair a damaged facility at its Sign, with partial payment</span></div>
+        <div class="commit add"><span class="hash">cda5dd30b</span><span class="msg">Build bar repair, top view pan, batch move, line limit tint, attack arrows, objectives tab fit</span></div>
+        <div class="commit add"><span class="hash">a508014</span><span class="msg">Facility service state and gathering facility war objectives <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">aa24c96</span><span class="msg">Barracks is a war objective <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">7363958</span><span class="msg">Players walk around built facilities, and through gates <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Skills &amp; basic attack</h3>
+        <div class="commit add"><span class="hash">2c4fb07ae</span><span class="msg">Skill cast cancel: Cancel On field, recast press cancels the Cast phase</span></div>
+        <div class="commit add"><span class="hash">e18642dc4</span><span class="msg">Player basic attack as a skill: FistAttack per class, HUD attack slot</span></div>
+        <div class="commit add"><span class="hash">a1792b952</span><span class="msg">Monsters cast skills: preset basic attack and skill list, client plays monster casts</span></div>
+        <div class="commit add"><span class="hash">3d9257e90</span><span class="msg">Soldiers cast skills: attack collider removed, client cleanup</span></div>
+        <div class="commit add"><span class="hash">d9798dc</span><span class="msg">Skill cast cancel: per-skill Move, Hit, Recast triggers end the Cast phase <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">c312b12</span><span class="msg">Player basic attack as a skill: per-class attack from ClassAttack.json <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">a98064b</span><span class="msg">Monsters cast skills: basic attack skill and an ordered skill list <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">e80bbbb</span><span class="msg">Soldiers cast skills; a hit cancels monster and soldier casts <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Quest hub, window &amp; choice</h3>
+        <div class="commit add"><span class="hash">3f0d96bea</span><span class="msg">Quest hub: client quest store and quest console commands</span></div>
+        <div class="commit add"><span class="hash">d97da7809</span><span class="msg">Quest window: All and Completed tabs, step detail, abandon</span></div>
+        <div class="commit add"><span class="hash">468a9407c</span><span class="msg">Quest choice: choice buttons in the quest window</span></div>
+        <div class="commit add"><span class="hash">1a78c6125</span><span class="msg">Quest finish: a Finish button in the quest window</span></div>
+        <div class="commit add"><span class="hash">ceca28f</span><span class="msg">Quest hub: realtime quest core and gaming hub quest calls <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">68de83e</span><span class="msg">Quest choice: choice table, gate and choose call <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">c3952c9</span><span class="msg">Quest: load quest data through a loader per data set <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">c806344</span><span class="msg">Quest finish: mark a quest that can finish on its snapshot <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom quests</h3>
+        <div class="commit add"><span class="hash">e066bc618</span><span class="msg">Kingdom quest hand in, auto-advance push and demo preview</span></div>
+        <div class="commit add"><span class="hash">41ee7e035</span><span class="msg">Kingdom quest window: push reader with tests</span></div>
+        <div class="commit add"><span class="hash">4edfcda24</span><span class="msg">Quest: kingdom quests in the quest window, tracker click, Go to map</span></div>
+        <div class="commit add"><span class="hash">93e2347</span><span class="msg">Kingdom quest auto-advance, hand in and finish gate <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">42a0d15</span><span class="msg">Quest: kingdom quest module, auto-start on join, marker maps <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Quest tracking &amp; objectives</h3>
+        <div class="commit add"><span class="hash">f2f67a154</span><span class="msg">Quest tracking: tracker, world markers, direction arrow, tracking reader</span></div>
+        <div class="commit add"><span class="hash">066aa622f</span><span class="msg">Quest objectives: name each step condition from the text table</span></div>
+        <div class="commit add"><span class="hash">c524dbd62</span><span class="msg">Quest objectives: name the dev hunt conditions</span></div>
+        <div class="commit add"><span class="hash">55d4ee72b</span><span class="msg">Quest counts: every objective line shows its count</span></div>
+        <div class="commit add"><span class="hash">acf5e02</span><span class="msg">Quest tracking: quest marker files and marker read <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">2693bb9</span><span class="msg">Quest counts: a whole-history condition reads the character's stat <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">f4ea629</span><span class="msg">Quest finish judge: a counter source's full count meets a request <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Quest markers, arrive &amp; area start</h3>
+        <div class="commit add"><span class="hash">f82286351</span><span class="msg">Quest area start: step 0 map marker placement and export</span></div>
+        <div class="commit add"><span class="hash">f15518316</span><span class="msg">Quest arrive finish: a met request's marker is not drawn</span></div>
+        <div class="commit add"><span class="hash">a655b923e</span><span class="msg">Quest arrive finish: a marker its step does not ask for is not drawn</span></div>
+        <div class="commit add"><span class="hash">8110763</span><span class="msg">Quest area start: a step 0 map marker starts its quest <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">a5d3799</span><span class="msg">Quest arrive finish: a step's travel marker finishes or advances it <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">0760d7a</span><span class="msg">Quest arrive finish: visited travel points count and show as reached <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Quest visits &amp; progress store</h3>
+        <div class="commit add"><span class="hash">18b73302a</span><span class="msg">quest client advance gate : quest.advance sends a plain advance, magic-onion pointer</span></div>
+        <div class="commit add"><span class="hash">582d9cc</span><span class="msg">quest client advance gate : only magic-onion picks an advance's next step and state <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">858a959</span><span class="msg">save quest visits in the quest state : a step that can keep a state saves its travel visits <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">5fe624d</span><span class="msg">quest visit counters : each travel point of a step with no request is a counter the client lists and marks <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">e7034ff</span><span class="msg">quest auto advance : a reached middle step of a character quest moves on by itself <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">cdcf883</span><span class="msg">quest progress store : keep quest progress the api cannot hold in the character game state, travel visits first <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom chat &amp; announcements</h3>
+        <div class="commit add"><span class="hash">85661cd45</span><span class="msg">[feat] chat : kingdom tab with [World] / [Kingdom] line tags</span></div>
+        <div class="commit add"><span class="hash">8b7fa254b</span><span class="msg">[feat] chat : hide kingdom chat sent before a join in the world</span></div>
+        <div class="commit add"><span class="hash">902284e8b</span><span class="msg">[feat] chat : kingdom events show as announcements in kingdom chat</span></div>
+        <div class="commit add"><span class="hash">fa3cf16ea</span><span class="msg">[feat] kingdom : console commands read and set the notice board</span></div>
+        <div class="commit add"><span class="hash">5dce91b37</span><span class="msg">[feat] exception : api rejection message shows its own text, rejoin cooldown hours left</span></div>
+        <div class="commit add"><span class="hash">115caffe6</span><span class="msg">[feat] chat : kingdom-announcement setting changed line, kingdom chat follows the sheet's IsChat</span></div>
+        <div class="commit add"><span class="hash">0dd889f</span><span class="msg">[feat] chat : kingdom-announcement setting changed push and cheat.kingdom.setting <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Combat relation, PvP &amp; monster AI</h3>
+        <div class="commit add"><span class="hash">09f7ab966</span><span class="msg">combat relation : client store, combat.relation and combat.zone.event console, magic-onion combat relation and faction config</span></div>
+        <div class="commit add"><span class="hash">14ce04e09</span><span class="msg">pvp damage : move king-of-ashes-magic-onion to players hitting hostile players with a grudge to fight back</span></div>
+        <div class="commit add"><span class="hash">819e0e7</span><span class="msg">Combat relation and faction config: who may attack whom, set in Resource/FactionRelation.json <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">108bb42</span><span class="msg">PvP damage: players hit hostile players, a hit provokable player fights back for a grudge time <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">bade5a8</span><span class="msg">monster separation : overlapping monsters push apart each tick, capped per second, stopped by walls, sent to clients <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">a33d93a</span><span class="msg">monster damage target switch : a chasing or attacking monster turns to a hostile hitter that dealt more damage than its target <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kill credit &amp; loot</h3>
+        <div class="commit add"><span class="hash">e6ef95ed4</span><span class="msg">[feat] loot : show resource gains in the HUD "Obtained" list</span></div>
+        <div class="commit add"><span class="hash">e9aa630</span><span class="msg">Kill credit: every character with 10% of a monster's hit points gets its exp <span class="note">· MO</span></span></div>
+        <div class="commit add"><span class="hash">dee14a0</span><span class="msg">[feat] loot : push each resource gain of the joined character <span class="note">· MO</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIX -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill fix">[fix]</span>
+      <span class="desc">Bugfixes</span>
+      <span class="cnt">50 commits + 7 untagged</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Invasion</h3>
+        <div class="commit"><span class="hash">5be4eeabf</span><span class="msg">invasion objective bar value text back on the theme text size</span></div>
+        <div class="commit"><span class="hash">99afbd086</span><span class="msg">invasion review fixes: kit rebuild, join read, HUD dispose, codegen ids, tests</span></div>
+        <div class="commit"><span class="hash">af0417a5f</span><span class="msg">invasion dynamic nav mesh review: no per-frame list with no nav hole</span></div>
+        <div class="commit"><span class="hash">179af9759</span><span class="msg">invasion objective destroy effect review: no flag parameter</span></div>
+        <div class="commit"><span class="hash">52dfa6438</span><span class="msg">invasion review : SetMap with no map hub, one ticket id spelling, bar redraws on locale change, master data read timeout, shared tone switch, clock-driven boss pulse, entrance header; HUD images keep their sprite, text sizes on slots, labels wrap in layout rows, damage number above Destroyed; play mode test resends the start; magic-onion pointer</span></div>
+        <div class="commit"><span class="hash">3c226cb09</span><span class="msg">wave editor timeline: keep HP chips inside the box</span></div>
+        <div class="commit"><span class="hash">6d800b4</span><span class="msg">invasion review fixes: report stop, time-out, renames, logs, tests <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">e366f64</span><span class="msg">invasion report stop: no second stop after a failed cache refresh <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">0242533</span><span class="msg">invasion dynamic nav mesh review: approach an objective from the walker's side <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">c76ace9</span><span class="msg">invasion review : no BossDied after the end, sweep waits for a held battle's report, a brainless retreat stays a retreat, sub-second start refused, siege hit chases after the swing; tests, InvasionSeconds rename, shared entity apply, one type per file <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">f3ba09f</span><span class="msg">invasion sweep reads a published held start : InvasionBattle.HeldStartAt is written through Volatile on every snapshot change, so the sweep thread no longer reads the battle snapshot <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">28922f2</span><span class="msg">invasion path waits for the cut nav mesh : the minute-0 wave's march path was planned on the baked mesh through the buildings; MapNavBlocks.IsPending, MapInstance.RunWhenNavMeshSettles, InvasionPathShower announces through it <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">b63e478</span><span class="msg">Invasion review fixes: enrage ends a coreless battle, soldiers skip barriers <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Barrack, facilities &amp; build</h3>
+        <div class="commit"><span class="hash">1e6d0b42d</span><span class="msg">Upgrade countdown freezes during a war, upgrading facilities show their damage</span></div>
+        <div class="commit"><span class="hash">7fd6ac3d7</span><span class="msg">Open facility panel reads the character's holdings on open and every 3 seconds</span></div>
+        <div class="commit"><span class="hash">9e6c03d45</span><span class="msg">Deploy window shows localized refusals and unit names, WorldUI scene from develop</span></div>
+        <div class="commit"><span class="hash">5f429ee80</span><span class="msg">Build button follows the invasion, attack arrow hides nearer the centre, review fixes</span></div>
+        <div class="commit"><span class="hash">a49be9cd6</span><span class="msg">Box repair bills each facility from what the ones before it left</span></div>
+        <div class="commit"><span class="hash">a8474c243</span><span class="msg">Review fixes: build line cap, box tool, locale recount, failing gates</span></div>
+        <div class="commit"><span class="hash">c61d848f0</span><span class="msg">Kingdom facility play check and review fixes</span></div>
+        <div class="commit"><span class="hash">f146270</span><span class="msg">Barrack refuses a non-finite target, soldiers leave an unreachable foe <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">b336861</span><span class="msg">Review fixes: repaired walls block after a battle, facility blocks <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">ade6e11</span><span class="msg">Review fixes: fallen walls stay open after a battle until the kingdom is read <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Quest</h3>
+        <div class="commit"><span class="hash">183c9925d</span><span class="msg">Kingdom quest window review fixes</span></div>
+        <div class="commit"><span class="hash">8870b6f3e</span><span class="msg">Quest review fixes: load order, tracking save, kingdom offers, snapshot</span></div>
+        <div class="commit"><span class="hash">2b2419cbf</span><span class="msg">Quest review fixes: map marker map loader, exporter reasons</span></div>
+        <div class="commit"><span class="hash">49ce953a4</span><span class="msg">kingdom quest watch : read a kingdom or edge with no resources as holding no row</span></div>
+        <div class="commit"><span class="hash">ddfb3e9</span><span class="msg">Kingdom quest review fixes: step judge, cached last steps, re-check before send <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">d114771</span><span class="msg">Quest review fixes: join and leave, notifier, hand-in retry, kill credit <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">26e56f0</span><span class="msg">Quest review fixes: owner finish judges, shared reach rule, required deps <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">e55d459</span><span class="msg">map0001 quest0001 point b raised to 2.5 so it sits above the ground <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">59810b7</span><span class="msg">quest visits : client advance waits for travel points, save race, review fixes <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">df3df0a</span><span class="msg">quest arrive : a visit already kept as quest progress is not saved again after a restart <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom chat, announcements &amp; input</h3>
+        <div class="commit"><span class="hash">24efcfa61</span><span class="msg">chat : keep kingdom join times over a menu map change, count rejoins</span></div>
+        <div class="commit"><span class="hash">382dc37ee</span><span class="msg">input : input fields show and send plain text</span></div>
+        <div class="commit"><span class="hash">1db1ef0bb</span><span class="msg">review : kingdom chat failed read on main thread, scene input field gate checks text</span></div>
+        <div class="commit"><span class="hash">82ea45a4f</span><span class="msg">review : rejection rule keys, kingdom exit lines, chat panel layout</span></div>
+        <div class="commit"><span class="hash">95c94909d</span><span class="msg">review : kingdom reads return to the main thread, announcement and rich text tidy-ups</span></div>
+        <div class="commit"><span class="hash">127fd5fbf</span><span class="msg">review : kingdom quest watch reads a missing or stale pin again, kingdom name kept across a same-kingdom reopen, announcement with no line shows the api text</span></div>
+        <div class="commit"><span class="hash">89e876d1e</span><span class="msg">review : rejoin cooldown message read with a monotonic clock suffix, ending line read again after a failed read, chat log attribute decoded once</span></div>
+        <div class="commit"><span class="hash">eecd08c9c</span><span class="msg">review : drop ChatChannelTarget.IsKept for SearchKept in its tests, OnKingdomSettingChanged opens with Log.VerboseCall</span></div>
+        <div class="commit"><span class="hash">a4c5e12</span><span class="msg">review : CheatKingdomSettingChangedAsync answers sessions told <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">b5aebd2</span><span class="msg">review : KingdomSettingKind through a using in the load and connection test receivers <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Skills &amp; attack slot</h3>
+        <div class="commit"><span class="hash">7a4bd4d4d</span><span class="msg">HUD attack slot no longer hidden under the HP heart</span></div>
+        <div class="commit"><span class="hash">5657c5878</span><span class="msg">Review fixes: monster cast stops on death, channel plays, attack slot follows class change</span></div>
+        <div class="commit"><span class="hash">ad820108a</span><span class="msg">Attack slot no longer throws after a map change</span></div>
+        <div class="commit"><span class="hash">80d3016fc</span><span class="msg">Review fixes: basic attack swing sound and effect, attack slot cleanup</span></div>
+        <div class="commit"><span class="hash">ff6b4c760</span><span class="msg">Skill casts animate in a build: match the placeholder clip by name</span></div>
+        <div class="commit"><span class="hash">35e841a</span><span class="msg">Review fixes: monster death mid-pass, class change attack, silence vs basic attack <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">e3600e1</span><span class="msg">Review fixes: soldier cast end reaches viewers, hit-cancel wait, soldier status hits <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Tests &amp; loot</h3>
+        <div class="commit"><span class="hash">c9f3d70a9</span><span class="msg">HUD test: call SetLootLines after develop merge</span></div>
+        <div class="commit"><span class="hash">a5d08f83e</span><span class="msg">Inventory tests: the test world UI carries the kingdom system quest panel</span></div>
+        <div class="commit"><span class="hash">80cf375</span><span class="msg">loot : review fixes on the loot test and push comments <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">f8550ae</span><span class="msg">tests: organize waits for the first send, monster drops checked order-free <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">48d2a65</span><span class="msg">integration tests reach magic-onion on its own port, 5300 <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Combat relation</h3>
+        <div class="commit"><span class="hash">3b89d6a85</span><span class="msg">review : CombatRelationStore drops a pushed Left and raises Left for each entry on Clear, zone event tests check the log line; king-of-ashes-magic-onion review fixes</span></div>
+        <div class="commit"><span class="hash">827fc66</span><span class="msg">review : provoke turns only a neutral pair so a safezone stays Protected, a failed kingdom read no longer blocks the map join, null faction sections and a missing pve mode fail the boot by name, respawn and relation events refresh zone modes, map stop tells listeners Left <span class="note">· MO</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOD -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill mod">[mod]</span>
+      <span class="desc">Changes &amp; tuning</span>
+      <span class="cnt">67 commits + 11 untagged</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <h3>Quest &amp; map markers</h3>
+        <div class="commit"><span class="hash">ff735b794</span><span class="msg">HUD: show the Quest button, above Skill</span></div>
+        <div class="commit"><span class="hash">8c325dd04</span><span class="msg">Map markers: the map side owns the marker table</span></div>
+        <div class="commit"><span class="hash">76a93827b</span><span class="msg">Quest choice: no choice buttons, choices come from a server hook</span></div>
+        <div class="commit"><span class="hash">a5eb8532c</span><span class="msg">Map markers: the client reads markers through the map hub</span></div>
+        <div class="commit"><span class="hash">1996afb</span><span class="msg">Map markers: the map side owns the marker table <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">17af317</span><span class="msg">Quest choice: a provider hook replaces the choice file <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">78502ef</span><span class="msg">Map markers: the map hub serves the marker reads <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">b120477</span><span class="msg">map0001 quest markers : quest0001 step 1 asks two travel points, quest0017 travel points for the visit counter test <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">ee558f8</span><span class="msg">quest : read a character quest step through one shared QuestStep lookup <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Invasion &amp; combat tuning</h3>
+        <div class="commit"><span class="hash">5a41bc040</span><span class="msg">invasion march path: see-through line with arrows flowing to the objective</span></div>
+        <div class="commit"><span class="hash">728078324</span><span class="msg">KingdomFacilityController: != null on the destroy effect, Pose children only</span></div>
+        <div class="commit"><span class="hash">b1c3b93</span><span class="msg">FactionRelation pvp player to kingdom-member is Neutral so a hit kingdom member can fight back <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">46f7d77</span><span class="msg">Invasion is lost when the Castle and every Crystal fall, and cannot start with them all down <span class="note">· MO</span></span></div>
+        <div class="commit"><span class="hash">12465b0</span><span class="msg">Retune kingdom invasion preset <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Skills</h3>
+        <div class="commit"><span class="hash">150362312</span><span class="msg">Skills placed only at the caster no longer cancel on walk</span></div>
+        <div class="commit"><span class="hash">5815254</span><span class="msg">Skills placed only at the caster no longer cancel on walk <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Kingdom window &amp; misc</h3>
+        <div class="commit"><span class="hash">e16299ced</span><span class="msg">kingdom window : remove the ChatAnnounce "Announce in chat" permission row and feature button</span></div>
+        <div class="commit"><span class="hash">6a2a4d511</span><span class="msg">coordinate readout : note the per-frame skip logs nothing; update submodule: magic-onion shared quest step lookup</span></div>
+        <div class="commit"><span class="hash">8b2fb91</span><span class="msg">Benchmark: join with a CharacterStatInput <span class="note">· MO</span></span></div>
+      </div>
+      <div class="cat">
+        <h3>Routine bumps <span class="note">(not itemized)</span></h3>
+        <div class="commit"><span class="hash">submod</span><span class="msg">magic-onion merged develop ×27</span></div>
+        <div class="commit"><span class="hash">submod</span><span class="msg">magic-onion pointer moved to a feature commit ×16</span></div>
+        <div class="commit"><span class="hash">submod</span><span class="msg">update submodule ×14</span></div>
+        <div class="commit"><span class="hash">submod</span><span class="msg">live-service-lib-dotnet pointer ×2 <span class="note">· MO</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REM -->
+  <section class="tag-sec">
+    <div class="tag-head">
+      <span class="tag-pill rem">[rem]</span>
+      <span class="desc">Removed</span>
+      <span class="cnt">0 commits</span>
+    </div>
+    <p class="note">No removals this month.</p>
+  </section>
+  </div>
+
+  <div class="skyline" aria-hidden="true"></div>
+
+  <footer>
+    King Of Ashes · Generated commit report · November 2026 · nattapat.s
+  </footer>
+
+</div>
+
+<button class="to-top" aria-label="Back to top">&uarr;</button>
+
+<script src="../assets/js/stars.js"></script>
+<script src="../assets/js/clouds.js"></script>
+<script src="../assets/js/aurora.js"></script>
+<script src="../assets/js/comet.js"></script>
+<script src="../assets/js/city.js"></script>
+<script src="../assets/js/to-top.js"></script>
+<script src="../assets/js/tabs.js"></script>
+<script src="../assets/js/lang-switch.js"></script>
+</body>
+</html>
